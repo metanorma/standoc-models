@@ -4,5 +4,5 @@ fi
 cd jing-trang
 ./ant
 cd ..
-java -jar jing-trang/build/trang.jar -I rnc -O rng csd.rnc csd.rng
+java -jar jing-trang/build/trang.jar -I rnc -O rng ogc.rnc ogc.rng
 

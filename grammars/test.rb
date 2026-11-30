@@ -44,7 +44,7 @@ ret = ""
 GRAMMARS =
   %w(biblio-compile standoc-compile standoc-presentation-compile
      isostandard-compile isostandard-amd
-     iec generic csd csa gbstandard m3d rsd ieee un ogc nist itu ietf
+     iec generic cc csa gbstandard m3aawg rsd ieee un ogc nist itu ietf
      iho bipm bsi jis plateau
      relaton-ieee-compile relaton-iso-compile relaton-iec-compile
      relaton-bsi-compile relaton-gb-compile relaton-mpfa-compile
