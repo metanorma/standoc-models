@@ -6,5 +6,5 @@ files:
   - ../grammars/biblio-standoc.rnc
   - ../grammars/biblio-presentation.rnc
   - ../grammars/standoc.rnc
-  - ../grammars/m3d.rnc
+  - ../grammars/m3aawg.rnc
   - ../grammars/relaton-m3aawg-compile.rnc
