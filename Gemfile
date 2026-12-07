@@ -5,5 +5,7 @@ source "https://rubygems.org"
 gem "lutaml-diagram", "~> 0.1.0"
 # Ruby 4.0 dropped logger from the default gems; the elkrb layout gem requires it at load time
 gem "logger"
+# Ruby 4.0 moved rexml out of the bundled gems set; the verify gate parses SVG with it
+gem "rexml"
 gem "lutaml-xsd"
 gem "ruby-jing"
