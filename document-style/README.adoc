@@ -1,0 +1,71 @@
+= DocumentStyle profiles
+
+DocumentStyle is the data form of "how a document reads": numbering schemes and
+their restart scopes, list marker hierarchies, element label grammar,
+cross-reference grammar and placement rules. It styles document constructs, so
+its model lives with the document models in this repository
+(`standoc/models/standard_document/document_style/`, diagram view
+`standoc/models/StandardDoc_DocumentStyle.lml`). Generic renderers evaluate a
+profile; no flavour code or XSL carries this knowledge.
+
+DocumentStyle is distinct from two neighbours:
+
+* *CitationStyle* (relaton) — how bibliographic references are assembled from
+  the bibliographic item model.
+* *Locale punctuation profile* (rhoella) — quote kinds, terminator placement,
+  nesting and spacing as grammar over constructs. A DocumentStyle profile points
+  at its punctuation profile by `punctuation_profile`; no punctuation bytes live
+  here.
+
+== Profiles
+
+[cols="1,1,3"]
+|===
+|Profile |Language |Authority
+
+|gb-2020
+|zh
+|GB/T 1.1—2020《标准化工作导则　第1部分：标准化文件的结构和起草规则》, chapters 7, 9 and 10. Cross-checked against the SET 2025 SAC Word templates (metanorma/metanorma-gb#237).
+
+|jis-2019
+|ja
+|JIS Z 8301:2019. Skeleton: only values marked `prescribed` are verified; the rest await the JDT 2026 JSA template extraction (metanorma/metanorma-jis#619).
+
+|en-iso
+|en
+|ISO/IEC Directives, Part 2 conventions as the `iso` flavour renders them today.
+|===
+
+== Provenance tiers
+
+Every rule may carry a `provenance` overriding the profile-level value:
+
+* `prescribed` — mandated by the cited standard.
+* `current_flavour` — matches what the flavour renders today; not standard-mandated.
+* `authored_default` — placeholder chosen by the profile author pending verification.
+
+== Pattern notation
+
+`%1`..`%n` in `pattern` and `template` are ancestor numbers, innermost last:
+`%1` is the top level, `%1.%2` a clause (`A.1` in an annex scope), `%1%2` a
+subfigure (`1a`-style composition, no separator). The separator is part of the
+pattern.
+
+== Validating
+
+----
+ruby scripts/validate_document_styles.rb
+----
+
+The script checks required keys and that every enum value is one the LML
+models define. Full instance validation against the schema is pending LutaML
+model bindings for the document_style package.
+
+== Follow-ups
+
+* LutaML instance validation of the profiles against the schema.
+* Wiring the validator into the reusable make workflow (metanorma/ci).
+* Rendering consumption: the Ruby presentation builder evaluates a profile;
+  XSL/mn2pdf stay layout-only.
+* SET 2025 (metanorma/metanorma-gb#237) and JDT 2026 (metanorma/metanorma-jis#619)
+  extractions refine `gb-2020` and `jis-2019`.

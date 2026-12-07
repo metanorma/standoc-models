@@ -1,0 +1,144 @@
+class PlacementRule {
+  definition {
+    Where an element sits relative to its parent.
+  }
+  +element: PlacementElement[1..1] {
+    definition {
+      The placed element.
+    }
+  }
+  +position: Position[1..1] {
+    definition {
+      The position.
+    }
+  }
+  +order: Integer[0..1] {
+    definition {
+      Relative order among elements sharing a position; smaller comes first.
+      GB/T 1.1—2020 9.7.5: in a figure, note above figure footnote, both
+      above the caption.
+    }
+  }
+  +provenance: ProvenanceTier[0..1] {
+    definition {
+      Authority tier of this rule; overrides the profile-level provenance.
+    }
+  }
+}
+
+enum PlacementElement {
+  definition {
+    Elements whose position a profile fixes.
+  }
+  table_title {
+    definition {
+      Table number and title.
+    }
+  }
+  figure_title {
+    definition {
+      Figure number and title.
+    }
+  }
+  subfigure_title {
+    definition {
+      Sub-figure title.
+    }
+  }
+  unit_statement {
+    definition {
+      The statement of units for a figure or table, e.g. "单位为毫米".
+    }
+  }
+  note_in_figure {
+    definition {
+      Notes inside a figure.
+    }
+  }
+  note_in_table {
+    definition {
+      Notes inside a table.
+    }
+  }
+  footnote_in_figure {
+    definition {
+      Figure footnotes.
+    }
+  }
+  footnote_in_table {
+    definition {
+      Table footnotes.
+    }
+  }
+  terminator_line {
+    definition {
+      The document terminator line.
+    }
+  }
+  page_number_odd {
+    definition {
+      Page number on odd pages.
+    }
+  }
+  page_number_even {
+    definition {
+      Page number on even pages.
+    }
+  }
+  running_head_odd {
+    definition {
+      The running head on odd pages, carrying the document identifier.
+    }
+  }
+  running_head_even {
+    definition {
+      The running head on even pages, carrying the document identifier.
+    }
+  }
+}
+
+enum Position {
+  definition {
+    Positions relative to the parent element.
+  }
+  above {
+    definition {
+      Above the parent.
+    }
+  }
+  below {
+    definition {
+      Below the parent.
+    }
+  }
+  inside_top_right {
+    definition {
+      Inside the parent, top right.
+    }
+  }
+  inside_bottom {
+    definition {
+      Inside the parent, at the bottom.
+    }
+  }
+  page_bottom_right {
+    definition {
+      Bottom right of the page.
+    }
+  }
+  page_bottom_left {
+    definition {
+      Bottom left of the page.
+    }
+  }
+  running_head_right {
+    definition {
+      Running head, right side.
+    }
+  }
+  running_head_left {
+    definition {
+      Running head, left side.
+    }
+  }
+}

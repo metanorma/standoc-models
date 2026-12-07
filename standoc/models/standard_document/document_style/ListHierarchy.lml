@@ -1,0 +1,100 @@
+class ListHierarchy {
+  definition {
+    Marker classes and indentation per list level.
+  }
+  +level: ListLevel[1..*] {
+    definition {
+      One entry per list level, shallowest first.
+    }
+  }
+  +max_depth: Integer[1..1] {
+    definition {
+      Maximum nesting depth. GB/T 1.1—2020 7.5.2: two levels.
+    }
+  }
+  +ordered_when_identified: Boolean[0..1] {
+    definition {
+      Whether items that need identification or an explicit order take the
+      enumerated marker instead of the symbol marker. GB/T 1.1—2020 7.5.3.
+    }
+  }
+}
+
+class ListLevel {
+  definition {
+    Marker, punctuation and layout of one list level.
+  }
+  +depth: Integer[1..1] {
+    definition {
+      1-based level.
+    }
+  }
+  +marker: ListMarker[1..1] {
+    definition {
+      Marker class of this level.
+    }
+  }
+  +separator: String[1..1] {
+    definition {
+      Punctuation between items, e.g. "；".
+    }
+  }
+  +terminator: String[1..1] {
+    definition {
+      Punctuation after the last item, e.g. "。". GB/T 1.1—2020 7.5.1.
+    }
+  }
+  +indent_chars: Integer[0..1] {
+    definition {
+      Left indent of the marker in character cells. GB/T 1.1—2020 10.2.2:
+      first level two hanzi, second level four.
+    }
+  }
+  +text_indent_chars: Integer[0..1] {
+    definition {
+      Left position of the item text in character cells. GB/T 1.1—2020 10.2.2:
+      fifth hanzi, then seventh.
+    }
+  }
+  +provenance: ProvenanceTier[0..1] {
+    definition {
+      Authority tier of this rule; overrides the profile-level provenance.
+    }
+  }
+}
+
+enum ListMarker {
+  definition {
+    Marker classes of list levels.
+  }
+  dash {
+    definition {
+      Em dash, e.g. "——".
+    }
+  }
+  middot {
+    definition {
+      Middle dot / bullet, e.g. "•".
+    }
+  }
+  bullet {
+    definition {
+      Plain bullet.
+    }
+  }
+  loweralpha_paren {
+    definition {
+      Lowercase letter with a closing half-parenthesis, e.g. "a)".
+    }
+  }
+  arabic_paren {
+    definition {
+      Arabic numeral with a closing half-parenthesis, e.g. "1)".
+    }
+  }
+  none {
+    definition {
+      No marker.
+    }
+  }
+}

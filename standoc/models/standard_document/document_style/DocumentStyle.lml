@@ -1,0 +1,64 @@
+class DocumentStyle {
+  definition {
+    A document-style profile: how the constructs of a standards document are numbered,
+    labelled, cross-referenced, listed and placed. Pure data consumed by generic
+    renderers; never renderer code.
+  }
+  +identifier: String[1..1] {
+    definition {
+      Stable profile identifier, e.g. "gb-2020", "jis-2019", "en-iso".
+    }
+  }
+  +title: String[1..1] {
+    definition {
+      Human-readable profile title.
+    }
+  }
+  +extends: DocumentStyle[0..1] {
+    definition {
+      Base profile this profile overlays. A profile inherits every rule of its base
+      and overrides only what it declares.
+    }
+  }
+  +language: String[0..*] {
+    definition {
+      ISO 639 codes of the languages the profile applies to.
+    }
+  }
+  +provenance: ProvenanceTier[1..1] {
+    definition {
+      Authority tier of the profile values.
+    }
+  }
+  +numbering: NumberingRule[1..*] {
+    definition {
+      Numbering rules, one per numbered object class per scope.
+    }
+  }
+  +lists: ListHierarchy[1..1] {
+    definition {
+      List marker hierarchy and indentation.
+    }
+  }
+  +labels: LabelRule[0..*] {
+    definition {
+      Element label grammar.
+    }
+  }
+  +xrefs: XrefRule[0..*] {
+    definition {
+      Cross-reference text grammar.
+    }
+  }
+  +placement: PlacementRule[0..*] {
+    definition {
+      Placement of captions, unit statements, notes, footnotes and page furniture.
+    }
+  }
+  +punctuation_profile: String[0..1] {
+    definition {
+      Identifier of the locale punctuation profile (rhoella) this document style
+      pairs with. Punctuation bytes live there, never here.
+    }
+  }
+}

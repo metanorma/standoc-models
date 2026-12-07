@@ -1,0 +1,108 @@
+class XrefRule {
+  definition {
+    Text form of a cross-reference to a construct.
+  }
+  +target: XrefTarget[1..1] {
+    definition {
+      The referenced construct.
+    }
+  }
+  +template: String[1..1] {
+    definition {
+      Reference text; %1 is the number, e.g. "第%1章" (chapter), "%1" (clause),
+      "附录%1", "图%1", "表%1", "公式(%1)".
+    }
+  }
+  +informal_prefix: String[0..1] {
+    definition {
+      Prefix for informative references, e.g. "见".
+    }
+  }
+  +normative_prefix: String[0..1] {
+    definition {
+      Prefix for normative references, e.g. "符合", "按".
+    }
+  }
+  +allowed: Boolean[0..1] {
+    definition {
+      Whether the target may be referenced at all. GB/T 1.1—2020 9.5.3: page
+      references are not allowed.
+    }
+  }
+  +provenance: ProvenanceTier[0..1] {
+    definition {
+      Authority tier of this rule; overrides the profile-level provenance.
+    }
+  }
+}
+
+enum XrefTarget {
+  definition {
+    Constructs that can be cross-referenced.
+  }
+  chapter {
+    definition {
+      Top-level clauses.
+    }
+  }
+  clause {
+    definition {
+      Clauses and subclauses.
+    }
+  }
+  annex {
+    definition {
+      Annexes.
+    }
+  }
+  figure {
+    definition {
+      Figures.
+    }
+  }
+  subfigure {
+    definition {
+      Sub-figures.
+    }
+  }
+  table {
+    definition {
+      Tables.
+    }
+  }
+  formula {
+    definition {
+      Formulas.
+    }
+  }
+  example {
+    definition {
+      Examples.
+    }
+  }
+  note {
+    definition {
+      Notes.
+    }
+  }
+  term_entry {
+    definition {
+      Term entries.
+    }
+  }
+  list_item {
+    definition {
+      List items.
+    }
+  }
+  column {
+    definition {
+      Table columns.
+    }
+  }
+  page {
+    definition {
+      Pages; disallowed by some profiles.
+    }
+  }
+}

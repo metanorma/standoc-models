@@ -1,0 +1,20 @@
+enum ProvenanceTier {
+  definition {
+    Authority tier of a profile value.
+  }
+  prescribed {
+    definition {
+      Mandated by the cited standard.
+    }
+  }
+  current_flavour {
+    definition {
+      Matches what the flavour renders today; not standard-mandated.
+    }
+  }
+  authored_default {
+    definition {
+      Placeholder chosen by the profile author pending verification.
+    }
+  }
+}

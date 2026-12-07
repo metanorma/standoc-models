@@ -1,0 +1,48 @@
+diagram StandardDoc_DocumentStyle {
+  title 'StandardDocument DocumentStyle'
+  caption 'Document-style profile: numbering, lists, labels, cross-references, placement'
+
+  include standard_document/document_style/DocumentStyle.lml
+  include standard_document/document_style/NumberingRule.lml
+  include standard_document/document_style/ListHierarchy.lml
+  include standard_document/document_style/LabelRule.lml
+  include standard_document/document_style/XrefGrammar.lml
+  include standard_document/document_style/PlacementRule.lml
+  include standard_document/document_style/ProvenanceTier.lml
+
+  association {
+    owner DocumentStyle
+    member NumberingRule
+    owner_type direct
+  }
+  association {
+    owner DocumentStyle
+    member ListHierarchy
+    owner_type direct
+  }
+  association {
+    owner DocumentStyle
+    member LabelRule
+    owner_type direct
+  }
+  association {
+    owner DocumentStyle
+    member XrefRule
+    owner_type direct
+  }
+  association {
+    owner DocumentStyle
+    member PlacementRule
+    owner_type direct
+  }
+  association {
+    owner DocumentStyle
+    member ProvenanceTier
+    owner_type direct
+  }
+  association {
+    owner ListHierarchy
+    member ListLevel
+    owner_type direct
+  }
+}
