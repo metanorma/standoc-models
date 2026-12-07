@@ -22,6 +22,13 @@ per former `metanorma-model-<flavour>` repository: `bipm`, `bsi`, `cc`,
 `csa`, `gb`, `ieee`, `iho`, `iso`, `itu`, `m3aawg`, `mpfa`, `nist`,
 `ogc`, `ribose`, `standoc`, `un`.
 
+`document-style/`::
+DocumentStyle profile instances — the data form of how a document reads
+(numbering and restart scopes, list hierarchy, element labels, cross-reference
+grammar, placement). The model lives with the standoc document models
+(`standoc/models/standard_document/document_style/`). See
+`document-style/README.adoc` and metanorma/standoc-models#62.
+
 The repository has a single root `Gemfile` (lutaml-lml, lutaml-xsd,
 ruby-jing) and a single root `Makefile` — per-flavour Gemfiles and
 Makefiles are deliberately not a thing.

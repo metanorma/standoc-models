@@ -1,0 +1,137 @@
+identifier: en-iso
+title: ISO/IEC Directives Part 2 document style (English)
+language:
+  - en
+provenance: current_flavour   # matches what the iso flavour renders today
+punctuation_profile: en
+numbering:
+  - target: clause
+    scope: body
+    pattern: "%1.%2"
+    format: arabic
+    restart: clause
+  - target: clause
+    scope: annex
+    pattern: "%1.%2"
+    format: arabic
+    restart: annex
+  - target: annex
+    scope: body
+    pattern: "%1"
+    format: upperalpha
+    restart: document
+  - target: figure
+    scope: body
+    pattern: "%1"
+    format: arabic
+    restart: document
+  - target: figure
+    scope: annex
+    pattern: "%1.%2"
+    format: arabic
+    restart: annex
+  - target: table
+    scope: body
+    pattern: "%1"
+    format: arabic
+    restart: document
+  - target: table
+    scope: annex
+    pattern: "%1.%2"
+    format: arabic
+    restart: annex
+  - target: formula
+    scope: body
+    pattern: "(%1)"
+    format: arabic
+    restart: document
+  - target: example
+    scope: body
+    pattern: "%1"
+    format: arabic
+    restart: clause
+  - target: note
+    scope: body
+    pattern: "%1"
+    format: arabic
+    restart: clause
+  - target: term_entry
+    scope: body
+    pattern: "%1.%2.%3"
+    format: arabic
+    restart: clause
+  - target: footnote
+    scope: body
+    pattern: "%1"
+    format: arabic
+    restart: document
+lists:
+  max_depth: 3
+  ordered_when_identified: true
+  level:
+    - depth: 1
+      marker: dash
+      separator: ";"
+      terminator: "."
+      provenance: authored_default
+    - depth: 2
+      marker: loweralpha_paren
+      separator: ";"
+      terminator: "."
+      provenance: authored_default
+labels:
+  - element: figure
+    template: "Figure %1"
+    numbering: figure
+    title_separator: " — "
+    provenance: authored_default
+  - element: table
+    template: "Table %1"
+    numbering: table
+    title_separator: " — "
+    provenance: authored_default
+  - element: annex
+    template: "Annex %1"
+    numbering: annex
+  - element: example
+    template: "EXAMPLE %1"
+    numbering: example
+  - element: note
+    template: "NOTE %1"
+    numbering: note
+xrefs:
+  - target: chapter
+    template: "Clause %1"
+  - target: clause
+    template: "%1"
+  - target: annex
+    template: "Annex %1"
+  - target: figure
+    template: "Figure %1"
+  - target: table
+    template: "Table %1"
+  - target: formula
+    template: "Equation (%1)"
+  - target: page
+    allowed: false
+    informal_prefix: "see"
+    normative_prefix: "shall comply with"
+placement:
+  - element: table_title
+    position: above
+  - element: figure_title
+    position: below
+  - element: unit_statement
+    position: inside_top_right
+  - element: note_in_figure
+    position: above
+    order: 1
+  - element: footnote_in_figure
+    position: above
+    order: 2
+  - element: note_in_table
+    position: inside_bottom
+    order: 1
+  - element: footnote_in_table
+    position: inside_bottom
+    order: 2

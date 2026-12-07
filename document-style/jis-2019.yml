@@ -1,0 +1,105 @@
+identifier: jis-2019
+title: JIS Z 8301:2019 document style (規格の構造及び作成方法)
+language:
+  - ja
+provenance: authored_default   # skeleton: values marked prescribed are verified; the rest await the JDT 2026 extraction (metanorma-jis#619)
+punctuation_profile: ja
+numbering:
+  - target: clause
+    scope: body
+    pattern: "%1.%2"
+    format: arabic
+    restart: clause
+    provenance: prescribed
+  - target: annex
+    scope: body
+    pattern: "%1"          # 附属書A
+    format: upperalpha
+    restart: document
+    provenance: prescribed
+  - target: figure
+    scope: body
+    pattern: "%1"
+    format: arabic
+    restart: document
+    provenance: prescribed
+  - target: figure
+    scope: annex
+    pattern: "%1.%2"      # 図A.1 — verify against JDT 2026
+    format: arabic
+    restart: annex
+  - target: table
+    scope: body
+    pattern: "%1"
+    format: arabic
+    restart: document
+    provenance: prescribed
+  - target: table
+    scope: annex
+    pattern: "%1.%2"
+    format: arabic
+    restart: annex
+  - target: formula
+    scope: body
+    pattern: "(%1)"
+    format: arabic
+    restart: document
+  - target: footnote
+    scope: body
+    pattern: "%1"          # verify footnote marker style against JDT 2026
+    format: arabic
+    restart: document
+lists:
+  max_depth: 2
+  ordered_when_identified: true
+  level:
+    - depth: 1
+      marker: dash
+      separator: "，"
+      terminator: "。"
+    - depth: 2
+      marker: middot
+      separator: "，"
+      terminator: "。"
+labels:
+  - element: figure
+    template: "図%1"
+    numbering: figure
+    provenance: prescribed
+  - element: table
+    template: "表%1"
+    numbering: table
+    provenance: prescribed
+  - element: annex
+    template: "附属書%1"
+    numbering: annex
+    provenance: prescribed
+  - element: note
+    template: "注記%1"
+    numbering: note
+    provenance: authored_default   # verify against JIS Z 8301:2019
+  - element: example
+    template: "例%1"       # verify — JIS example labelling needs confirmation
+    provenance: authored_default
+xrefs:
+  - target: clause
+    template: "%1"
+    provenance: prescribed
+  - target: annex
+    template: "附属書%1"
+    provenance: prescribed
+  - target: figure
+    template: "図%1"
+    provenance: prescribed
+  - target: table
+    template: "表%1"
+    provenance: prescribed
+  - target: page
+    allowed: true
+placement:
+  - element: table_title
+    position: above
+  - element: figure_title
+    position: below
+  - element: unit_statement
+    position: inside_top_right

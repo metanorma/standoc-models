@@ -1,0 +1,210 @@
+class NumberingRule {
+  definition {
+    How one class of numbered objects is numbered in one scope, and where its
+    sequence restarts.
+  }
+  +target: NumberedObject[1..1] {
+    definition {
+      The object class this rule numbers.
+    }
+  }
+  +scope: NumberingScope[1..1] {
+    definition {
+      The part of the document this rule applies to.
+    }
+  }
+  +pattern: String[1..1] {
+    definition {
+      Number pattern. %1..%n are the ancestor numbers innermost-last, e.g. "%1"
+      (top level), "%1.%2" (clause), "%1.%2" with scope annex = "A.1". The
+      separator is part of the pattern.
+    }
+  }
+  +format: NumberFormat[1..1] {
+    definition {
+      Numeral system of the leaf number.
+    }
+  }
+  +restart: RestartScope[1..1] {
+    definition {
+      Where the sequence restarts.
+    }
+  }
+  +max_depth: Integer[0..1] {
+    definition {
+      Deepest subdivision level allowed, counting from the top level (1).
+      GB/T 1.1—2020 7.3.1: clauses, five levels.
+    }
+  }
+  +subdivision_allowed: Boolean[0..1] {
+    definition {
+      Whether the object may be subdivided. GB/T 1.1—2020: figures, one level
+      (subfigures); tables, none.
+    }
+  }
+  +provenance: ProvenanceTier[0..1] {
+    definition {
+      Authority tier of this rule; overrides the profile-level provenance.
+    }
+  }
+}
+
+enum NumberedObject {
+  definition {
+    Classes of objects a document style numbers.
+  }
+  clause {
+    definition {
+      Clauses and subclauses.
+    }
+  }
+  annex {
+    definition {
+      Annexes.
+    }
+  }
+  figure {
+    definition {
+      Figures.
+    }
+  }
+  subfigure {
+    definition {
+      Sub-figures.
+    }
+  }
+  table {
+    definition {
+      Tables.
+    }
+  }
+  formula {
+    definition {
+      Mathematical formulas.
+    }
+  }
+  example {
+    definition {
+      Examples.
+    }
+  }
+  note {
+    definition {
+      Notes.
+    }
+  }
+  term_entry {
+    definition {
+      Term entries within a clause.
+    }
+  }
+  footnote {
+    definition {
+      Footnotes.
+    }
+  }
+  figure_footnote {
+    definition {
+      Figure footnotes.
+    }
+  }
+  table_footnote {
+    definition {
+      Table footnotes.
+    }
+  }
+}
+
+enum NumberingScope {
+  definition {
+    Part of the document a numbering rule applies to.
+  }
+  frontmatter {
+    definition {
+      Foreword and introduction.
+    }
+  }
+  body {
+    definition {
+      Body clauses, from the scope clause up to the annexes.
+    }
+  }
+  annex {
+    definition {
+      Inside annexes; ancestor numbers carry the annex letter.
+    }
+  }
+}
+
+enum NumberFormat {
+  definition {
+    Numeral systems used in numbering patterns.
+  }
+  arabic {
+    definition {
+      Arabic numerals.
+    }
+  }
+  loweralpha {
+    definition {
+      Lowercase Latin letters.
+    }
+  }
+  upperalpha {
+    definition {
+      Uppercase Latin letters.
+    }
+  }
+  lowerroman {
+    definition {
+      Lowercase Roman numerals.
+    }
+  }
+  upperroman {
+    definition {
+      Uppercase Roman numerals, e.g. frontmatter page numbers.
+    }
+  }
+}
+
+enum RestartScope {
+  definition {
+    Where a numbering sequence restarts.
+  }
+  document {
+    definition {
+      Once per document; the sequence runs to the end of its scope.
+    }
+  }
+  frontmatter {
+    definition {
+      Restarts at the frontmatter.
+    }
+  }
+  annex {
+    definition {
+      Restarts in every annex.
+    }
+  }
+  clause {
+    definition {
+      Restarts in every enclosing clause without subclauses, term entry or
+      equivalent container. GB/T 1.1—2020 9.10.2, 9.11.2.
+    }
+  }
+  term_entry {
+    definition {
+      Restarts in every term entry.
+    }
+  }
+  figure {
+    definition {
+      Restarts in every figure.
+    }
+  }
+  table {
+    definition {
+      Restarts in every table.
+    }
+  }
+}

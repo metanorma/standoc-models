@@ -1,0 +1,113 @@
+class LabelRule {
+  definition {
+    How an element's label is composed from its number.
+  }
+  +element: LabelledElement[1..1] {
+    definition {
+      The element this label applies to.
+    }
+  }
+  +template: String[1..1] {
+    definition {
+      Label template; %1 is the number, e.g. "示例%1：", "注%1：", "图%1",
+      "表%1", "公式(%1)", "附录%1".
+    }
+  }
+  +numbering: NumberedObject[0..1] {
+    definition {
+      The numbering rule whose number fills %1.
+    }
+  }
+  +title_separator: String[0..1] {
+    definition {
+      Separator between label and title, e.g. an ideographic space.
+    }
+  }
+  +standalone_line: Boolean[0..1] {
+    definition {
+      Whether the label occupies its own line. GB/T 1.1—2020 10.4.5.
+    }
+  }
+  +provenance: ProvenanceTier[0..1] {
+    definition {
+      Authority tier of this rule; overrides the profile-level provenance.
+    }
+  }
+}
+
+enum LabelledElement {
+  definition {
+    Elements that carry a composed label.
+  }
+  example {
+    definition {
+      Examples.
+    }
+  }
+  note {
+    definition {
+      Notes.
+    }
+  }
+  figure {
+    definition {
+      Figure captions.
+    }
+  }
+  subfigure {
+    definition {
+      Sub-figure captions.
+    }
+  }
+  table {
+    definition {
+      Table captions.
+    }
+  }
+  formula {
+    definition {
+      Formula numbers.
+    }
+  }
+  annex {
+    definition {
+      Annex headings.
+    }
+  }
+  annex_obligation {
+    definition {
+      The annex obligation line under the annex number, e.g. "（规范性）" or
+      "（资料性）"; rendered as a separate line in GB/T 1.1—2020 10.4.1.
+    }
+  }
+  key {
+    definition {
+      Figure keys.
+    }
+  }
+  footnote {
+    definition {
+      Footnote markers.
+    }
+  }
+  figure_footnote {
+    definition {
+      Figure footnote markers.
+    }
+  }
+  table_footnote {
+    definition {
+      Table footnote markers.
+    }
+  }
+  column {
+    definition {
+      Column letters, e.g. "a)" in an alphabetic column designation.
+    }
+  }
+  part {
+    definition {
+      Part designations in a part title, e.g. "第%1部分：".
+    }
+  }
+}
