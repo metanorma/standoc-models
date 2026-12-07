@@ -2,6 +2,8 @@
 # See https://github.com/metanorma/cimas
 source "https://rubygems.org"
 
-gem "lutaml-lml", ">= 0.1.2"
+gem "lutaml-diagram", "~> 0.1.0"
+# Ruby 4.0 dropped logger from the default gems; the elkrb layout gem requires it at load time
+gem "logger"
 gem "lutaml-xsd"
 gem "ruby-jing"
