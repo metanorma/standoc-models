@@ -15,40 +15,25 @@ FLAVORS := $(shell cat flavors.txt)
 
 all: $(FLAVORS)
 
-# generate every flavour's diagrams
+# generate every flavour's diagrams; the ELK layout renders SVG in-process,
+# no graphviz (lutaml-diagram#3)
 define FLAVOR_RULES
 $(1): $(1)-images
 .PHONY: $(1)-images
-$(1)-images: $$(patsubst $(1)/models/%.lml,$(1)/images/%.png,$$(wildcard $(1)/models/*.lml))
-$(1)/images/%.png: $(1)/models/%.lml
+$(1)-images: $$(patsubst $(1)/models/%.lml,$(1)/images/%.svg,$$(wildcard $(1)/models/*.lml))
+$(1)/images/%.svg: $(1)/models/%.lml
 	@mkdir -p $(1)/images
-	lutaml-lml generate $$< -o $$@ -t png
+	lutaml-lml generate $$< --layout elk -o $$@ -t svg
 endef
 $(foreach f,$(FLAVORS),$(eval $(call FLAVOR_RULES,$(f))))
 
-# Defensive content-type check: lutaml writes Graphviz dot source into .png
-# paths when misflagged; assert PNG magic bytes (metanorma/ci#302/#303).
-# Skipped on Windows: git-bash file(1) misreports Windows-Graphviz output
-# ("data"), so the gate would be false-red there.
-ifeq ($(OS),Windows_NT)
+# Structural content-type check (the ci#302/#303 gate, restated for SVG):
+# every committed diagram must parse as SVG — root element svg, positive
+# size, at least one node — so dot source or truncated output fails the
+# build loudly. Ruby + stdlib REXML behaves identically on every CI OS,
+# so the file(1)-based Windows skip is retired with the PNG renderer.
 verify:
-	@echo "verify: skipped on Windows"
-else
-verify:
-	@count=0; bad=0; \
-	for f in $(FLAVORS); do \
-	  for p in $$f/images/*.png; do \
-	    [ -e "$$p" ] || continue; \
-	    count=$$((count+1)); \
-	    if ! file -b "$$p" | grep -q "^PNG image data"; then \
-	      echo "ERROR: $$p is not a valid PNG ($$(file -b $$p))" >&2; \
-	      bad=$$((bad+1)); \
-	    fi; \
-	  done; \
-	done; \
-	if [ $$bad -gt 0 ]; then echo "verify: $$bad of $$count PNG(s) invalid" >&2; exit 1; fi; \
-	echo "verify: $$count PNG file(s) OK"
-endif
+	ruby -rrexml/document -e 'bad=0;count=0;Dir.glob(ARGV).sort.each{|p|begin;root=REXML::Document.new(File.read(p)).root;w=root.attributes["width"].to_f;h=root.attributes["height"].to_f;ok=root.name=="svg"&&w>0&&h>0&&!root.get_elements("//rect").empty?;rescue StandardError;ok=false;end;unless ok;warn "ERROR: #{p} is not a valid SVG";bad+=1;end;count+=1};exit 1 if bad>0;warn "verify: #{count} SVG file(s) OK"' $(FLAVORS:%=%/images/*.svg)
 
 clean:
-	rm -f $(FLAVORS:%=%/images/*.png)
+	rm -f $(FLAVORS:%=%/images/*.svg)

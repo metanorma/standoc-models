@@ -53,12 +53,12 @@ without regenerating, fail the build.
 == Model diagrams
 
 `<flavour>/models/*.lml` are the single source of the model diagrams;
-`<flavour>/images/*.png` are committed generated output. From the repo
+`<flavour>/images/*.svg` are committed generated output. From the repo
 root:
 
   make            # all flavours
   make iso        # one flavour
-  make verify     # assert every committed .png really is a PNG
+  make verify     # assert every committed .svg really is an SVG
   make clean
 
 == LXR schema packages
