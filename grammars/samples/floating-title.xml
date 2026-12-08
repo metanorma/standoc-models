@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A [discrete] heading between paragraphs, in a clause and an annex.
+     Validate with: jing -c grammars/standoc-compile.rnc grammars/samples/floating-title.xml
+     Run grammars/make.sh first to vendor the grammar includes. -->
+<metanorma version="1" schema-version="1" type="semantic" flavor="standoc">
+  <bibdata>
+    <title>Floating title validation sample</title>
+    <docidentifier>Sample</docidentifier>
+  </bibdata>
+  <sections>
+    <clause id="clause">
+      <title id="clause-title">Clause</title>
+      <p id="clause-before">Before the discrete heading.</p>
+      <floating-title id="clause-heading" depth="2" type="floating-title">Group heading</floating-title>
+      <p id="clause-after">After the discrete heading.</p>
+      <floating-title id="clause-untyped" depth="2">Heading without an optional type</floating-title>
+      <p id="clause-end">After the untyped heading.</p>
+    </clause>
+  </sections>
+  <annex id="annex">
+    <title id="annex-title">Annex</title>
+    <p id="annex-before">Before the discrete heading.</p>
+    <floating-title id="annex-heading" depth="2" type="floating-title">Group heading</floating-title>
+    <p id="annex-after">After the discrete heading.</p>
+    <floating-title id="annex-untyped" depth="2">Heading without an optional type</floating-title>
+    <p id="annex-end">After the untyped heading.</p>
+  </annex>
+</metanorma>
