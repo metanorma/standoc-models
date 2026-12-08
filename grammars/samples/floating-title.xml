@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- A [discrete] heading between paragraphs, in a clause and an annex.
-     Validate with: jing -c grammars/standoc-compile.rnc grammars/samples/floating-title.xml
-     Run grammars/make.sh first to vendor the grammar includes. -->
+     Validated against the compiled standoc grammar by grammars/test.rb. -->
 <metanorma version="1" schema-version="1" type="semantic" flavor="standoc">
   <bibdata>
     <title>Floating title validation sample</title>

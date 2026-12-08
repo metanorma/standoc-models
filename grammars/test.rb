@@ -1,5 +1,14 @@
 require "jing"
 
+sample = "samples/floating-title.xml"
+errors = Jing.new("standoc-compile.rng", encoding: "UTF-8").validate(sample)
+unless errors.empty?
+  errors.each do |error|
+    warn "#{error[:source]}:#{error[:line]}:#{error[:column]}: #{error[:message]}"
+  end
+  abort "standoc-compile.rng failed to validate #{sample}"
+end
+
 def check_interleaving_in_include(filename)
   errors = []
   return errors unless File.exist?(filename)
