@@ -34,6 +34,8 @@ $(foreach f,$(FLAVORS),$(eval $(call FLAVOR_RULES,$(f))))
 # so the file(1)-based Windows skip is retired with the PNG renderer.
 verify:
 	ruby -rrexml/document -e 'bad=0;count=0;Dir.glob(ARGV).sort.each{|p|begin;root=REXML::Document.new(File.read(p)).root;w=root.attributes["width"].to_f;h=root.attributes["height"].to_f;ok=root.name=="svg"&&w>0&&h>0&&!root.get_elements("//rect").empty?;rescue StandardError;ok=false;end;unless ok;warn "ERROR: #{p} is not a valid SVG";bad+=1;end;count+=1};exit 1 if bad>0;warn "verify: #{count} SVG file(s) OK"' $(FLAVORS:%=%/images/*.svg)
+	ruby scripts/validate_document_styles.rb --selftest
+	ruby scripts/validate_document_styles.rb
 
 clean:
 	rm -f $(FLAVORS:%=%/images/*.svg)
