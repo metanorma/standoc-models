@@ -57,6 +57,12 @@ pattern.
 ruby scripts/validate_document_styles.rb
 ----
 
+`make verify` runs it, after exercising the validator itself:
+
+----
+ruby scripts/validate_document_styles.rb --selftest
+----
+
 The script checks required keys and that every enum value is one the LML
 models define. Full instance validation against the schema is pending LutaML
 model bindings for the document_style package.

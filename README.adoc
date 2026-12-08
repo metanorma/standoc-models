@@ -65,7 +65,8 @@ root:
 
   make            # all flavours
   make iso        # one flavour
-  make verify     # assert every committed .svg really is an SVG
+  make verify     # assert every committed .svg really is an SVG, and validate
+                  # the document-style profiles (scripts/validate_document_styles.rb)
   make clean
 
 == LXR schema packages
