@@ -58,7 +58,17 @@ class DocumentStyle {
   +punctuation_profile: String[0..1] {
     definition {
       Identifier of the locale punctuation profile (rhoella) this document style
-      pairs with. Punctuation bytes live there, never here.
+      pairs with. Punctuation bytes live there, never here. The identifier
+      resolves through rhoella's resolution order: the host-wired sealed sets
+      (a renderer may carry its own — user-defined profiles are first-class,
+      sealed like the shipped ones) before the shipped profiles.
+    }
+  }
+  +punctuation_variant: String[0..1] {
+    definition {
+      Nameable choice within the punctuation profile: a locale may carry several
+      traditions (ja carries jis and koumbun), and the variant names which one
+      this style pairs with. Absent = the profile's own default variant.
     }
   }
 }

@@ -14,8 +14,11 @@ DocumentStyle is distinct from two neighbours:
   the bibliographic item model.
 * *Locale punctuation profile* (rhoella) — quote kinds, terminator placement,
   nesting and spacing as grammar over constructs. A DocumentStyle profile points
-  at its punctuation profile by `punctuation_profile`; no punctuation bytes live
-  here.
+  at its punctuation profile by `punctuation_profile` and, where the profile
+  carries several traditions, names the choice by `punctuation_variant`; no
+  punctuation bytes live here. The identifier resolves through rhoella's
+  resolution order — the host may wire its own sealed profile set
+  (user-defined profiles are first-class) before rhoella's shipped ones.
 
 == Profiles
 
