@@ -1,4 +1,6 @@
 identifier: en-iso
+# Caption separator byte form per the ISO CS rendering of ISO 5878 ed.2:
+# the number binds to the em dash with a no-break space ("Table 1<NBSP>— Title").
 title: ISO/IEC Directives Part 2 document style (English)
 language:
   - en
@@ -177,12 +179,12 @@ labels:
   - element: figure
     template: "Figure %1"
     numbering: figure
-    title_separator: " — "
+    title_separator: " — "
     provenance: authored_default
   - element: table
     template: "Table %1"
     numbering: table
-    title_separator: " — "
+    title_separator: " — "
     provenance: authored_default
   - element: annex
     template: "Annex %1"
