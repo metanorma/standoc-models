@@ -49,6 +49,13 @@ enum LabelledElement {
       Notes.
     }
   }
+  note_to_entry {
+    definition {
+      Notes to terminological entries, e.g. "Note 1 to entry". ISO/IEC
+      Directives Part 2, 16.5.9 and Table 8: always numbered, even when a
+      single note.
+    }
+  }
   figure {
     definition {
       Figure captions.

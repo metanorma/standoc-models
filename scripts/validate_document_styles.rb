@@ -10,16 +10,18 @@ require "yaml"
 
 ENUMS = {
   "target" => %w[clause annex figure subfigure table formula example note
-                 term_entry footnote figure_footnote table_footnote],
+                 note_to_entry term_entry footnote figure_footnote
+                 table_footnote],
   "scope" => %w[frontmatter body annex],
   "format" => %w[arabic loweralpha upperalpha lowerroman upperroman],
   "restart" => %w[document frontmatter annex clause term_entry figure table],
-  "marker" => %w[dash middot bullet loweralpha_paren arabic_paren none],
-  "element" => %w[example note figure subfigure table formula annex
-                  annex_obligation key footnote figure_footnote table_footnote
-                  column part],
+  "marker" => %w[dash middot bullet loweralpha_paren arabic_paren
+                 lowerroman_paren none],
+  "element" => %w[example note note_to_entry figure subfigure table formula
+                  annex annex_obligation key footnote figure_footnote
+                  table_footnote column part],
   "xref_target" => %w[chapter clause annex figure subfigure table formula example
-                      note term_entry list_item column page],
+                      note note_to_entry term_entry list_item column page],
   "position" => %w[above below inside_top_right inside_bottom page_bottom_right
                    page_bottom_left running_head_right running_head_left],
   "placement_element" => %w[table_title figure_title subfigure_title unit_statement
