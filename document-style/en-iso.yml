@@ -5,21 +5,33 @@ language:
 provenance: current_flavour   # matches what the iso flavour renders today
 punctuation_profile: en
 numbering:
+  # The introduction's clauses number 0.1, 0.1.1: the ISO DIS template binds
+  # IntroHeading1..9 to a dedicated multilevel whose first level renders 0.x
+  # (metanorma-iso data/iso-dis/numbering.yml, abstractNum 0, numId 8)
+  - target: clause
+    scope: frontmatter
+    pattern: "0.%1"
+    format: arabic
+    restart: document
+    provenance: prescribed
   - target: clause
     scope: body
     pattern: "%1.%2"
     format: arabic
     restart: clause
+    provenance: prescribed   # abstractNum 3, numId 4 (Heading1..9 multilevel)
   - target: clause
     scope: annex
     pattern: "%1.%2"
     format: arabic
     restart: annex
+    provenance: prescribed   # abstractNum 6 levels 1+ (A.1, A.1.1)
   - target: annex
     scope: body
     pattern: "%1"
     format: upperalpha
     restart: document
+    provenance: prescribed   # abstractNum 6 level 0: Annex%1, upperLetter
   - target: figure
     scope: body
     pattern: "%1"
@@ -30,6 +42,7 @@ numbering:
     pattern: "%1.%2"
     format: arabic
     restart: annex
+    provenance: prescribed   # abstractNum 6 level 6: Figure%A.1 —
   - target: table
     scope: body
     pattern: "%1"
@@ -68,17 +81,33 @@ numbering:
 lists:
   max_depth: 3
   ordered_when_identified: true
+  # The dash marker at the first level is the ISO DIS template's own list
+  # definition: ListContinue1 and the plain dash variants bind em dash "—"
+  # at level 0 (metanorma-iso data/iso-dis/numbering.yml, abstractNum 1, 2
+  # and 5). The template's deeper levels carry Word-default bullets ISO
+  # documents never use; the lettered and parenthesised decimal forms are
+  # the flavour's rendering of deeper levels.
   level:
     - depth: 1
       marker: dash
       separator: ";"
       terminator: "."
-      provenance: authored_default
+      provenance: prescribed
     - depth: 2
       marker: loweralpha_paren
       separator: ";"
       terminator: "."
+      provenance: current_flavour
+    - depth: 3
+      marker: arabic_paren
+      separator: ";"
+      terminator: "."
       provenance: authored_default
+  # The template also binds a plain decimal ordered list (1. 2. 3.) to
+  # ListNumber1..4 (abstractNum 4, numId 1 and 2): the ordered form the
+  # ordered_when_identified rule switches to. The model expresses the
+  # ordered switch through ordered_when_identified; the marker it selects
+  # at each depth is the level entry above.
 labels:
   - element: figure
     template: "Figure %1"
