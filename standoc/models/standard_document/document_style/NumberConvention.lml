@@ -1,0 +1,34 @@
+class NumberConvention {
+  definition {
+    Numeric-value formatting conventions: the number renderer's domain,
+    deliberately outside the locale punctuation profile. Pure data.
+  }
+  +decimal_sign: DecimalSign[1..1] {
+    definition {
+      The decimal sign the document's numerical values use.
+    }
+  }
+  +provenance: ProvenanceTier[1..1] {
+    definition {
+      Authority tier of the convention.
+    }
+  }
+}
+
+enum DecimalSign {
+  definition {
+    The decimal sign of numerical values.
+  }
+  comma {
+    definition {
+      The comma on the line. ISO/IEC Directives, Part 2:2021, 9.1:
+      "The decimal sign shall be a comma on the line in all language
+      versions."
+    }
+  }
+  point {
+    definition {
+      The full stop on the line.
+    }
+  }
+}

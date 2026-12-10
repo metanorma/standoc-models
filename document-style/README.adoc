@@ -13,12 +13,25 @@ DocumentStyle is distinct from two neighbours:
 * *CitationStyle* (relaton) — how bibliographic references are assembled from
   the bibliographic item model.
 * *Locale punctuation profile* (rhoella) — quote kinds, terminator placement,
-  nesting and spacing as grammar over constructs. A DocumentStyle profile points
-  at its punctuation profile by `punctuation_profile` and, where the profile
-  carries several traditions, names the choice by `punctuation_variant`; no
-  punctuation bytes live here. The identifier resolves through rhoella's
-  resolution order — the host may wire its own sealed profile set
-  (user-defined profiles are first-class) before rhoella's shipped ones.
+  nesting and spacing as grammar over constructs. A DocumentStyle profile
+  pairs with one through a `punctuation` binding: the written-language code
+  (`profile`, e.g. `jpn-Jpan`, `zho-Hans`, `eng-Latn`), the nameable
+  tradition (`variant`, e.g. jis or koumbun), the style's choices among the
+  profile's own named forms (`forms`, e.g. quote → corner), and — at the
+  document instance — the document's authored choices (`overrides`, the
+  fourth provenance tier: the document always wins, but only by selecting
+  among the forms the profile admits, so mark choices stay changeable at the
+  document level as metanorma allows today). No punctuation bytes live here.
+  The code resolves through rhoella's resolution order — the host may wire
+  its own sealed profile set (user-defined profiles are first-class) before
+  rhoella's shipped ones.
+
+Numeric-value formatting is its own concern: the `numbers` convention carries
+the decimal sign of the number renderer's domain, deliberately not a locale
+profile property. ISO/IEC Directives, Part 2:2021, 9.1: "The decimal sign
+shall be a comma on the line in all language versions." A document instance
+may carry its own convention, so the comma/point choice stays changeable at
+the document level.
 
 == Profiles
 
@@ -47,6 +60,10 @@ Every rule may carry a `provenance` overriding the profile-level value:
 * `current_flavour` — matches what the flavour renders today; not standard-mandated.
 * `authored_default` — placeholder chosen by the profile author pending verification.
 
+A `punctuation` binding carries its own provenance with a fourth tier,
+`document`: authored by the document instance itself, above every profile
+value (rhoella's override tier).
+
 == Pattern notation
 
 `%1`..`%n` in `pattern` and `template` are ancestor numbers, innermost last:
@@ -67,8 +84,13 @@ ruby scripts/validate_document_styles.rb --selftest
 ----
 
 The script checks required keys and that every enum value is one the LML
-models define. Full instance validation against the schema is pending LutaML
-model bindings for the document_style package.
+models define. When the rhoella gem is in the bundle, every `punctuation`
+binding is cross-checked against the shipped profiles: the profile code is
+one rhoella ships, the variant is one the profile carries, and every chosen
+form is one the construct's own `forms:` map admits — an unknown name is a
+validation error, never a silent pick. Without rhoella the structural checks
+still run and the skip is stated. Full instance validation against the
+schema is pending LutaML model bindings for the document_style package.
 
 == Follow-ups
 

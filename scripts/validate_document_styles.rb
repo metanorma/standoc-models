@@ -29,7 +29,21 @@ ENUMS = {
                             footnote_in_table terminator_line page_number_odd
                             page_number_even running_head_odd running_head_even],
   "provenance" => %w[prescribed current_flavour authored_default],
+  "decimal_sign" => %w[comma point],
+  "punctuation_provenance" => %w[prescribed current_flavour authored_default document],
 }.freeze
+
+# The punctuation bindings name rhoella profiles, variants and forms. When
+# the rhoella gem is in the bundle, every committed binding is cross-checked
+# against the shipped profiles; without it the structural checks still run,
+# and the skip is stated, never silent.
+begin
+  require "rhoella"
+  RHOELLA = Rhoella::Punctuation
+  warn "rhoella present: punctuation bindings are cross-checked against the shipped profiles"
+rescue LoadError
+  warn "rhoella not bundled: punctuation names are not cross-checked against the shipped profiles"
+end
 
 PROFILES_DIR = File.join(__dir__, "..", "document-style")
 
@@ -75,6 +89,81 @@ def placement_problems(name, rule, index)
     enum_problems(name, where, rule["position"], "position")
 end
 
+def form_map_problems(name, where, map)
+  return [] if map.nil?
+  return ["#{name}: #{where}: not a mapping"] unless map.is_a?(Hash)
+
+  map.flat_map do |construct, form|
+    unless construct.is_a?(String) && !construct.empty?
+      next ["#{name}: #{where}: construct name #{construct.inspect} is not a non-empty string"]
+    end
+    unless form.is_a?(String) && !form.empty?
+      next ["#{name}: #{where}.#{construct}: form #{form.inspect} is not a non-empty string"]
+    end
+    []
+  end
+end
+
+# The binding names must exist in the profile the names point at: the code
+# is one rhoella ships, the variant is one the profile carries, and every
+# chosen form is one the construct's own forms: map admits. An unknown name
+# is a validation error, never a silent pick.
+def rhoella_problems(name, binding)
+  return [] unless defined?(RHOELLA)
+
+  code = binding["profile"]
+  unless RHOELLA.locales.include?(code)
+    return ["#{name}: punctuation.profile: #{code.inspect} is not a profile rhoella ships (#{RHOELLA.locales.join(', ')})"]
+  end
+
+  begin
+    data = RHOELLA.profile(code, variant: binding["variant"])
+  rescue Rhoella::Error => e
+    return ["#{name}: punctuation: #{e.message}"]
+  end
+
+  %w[forms overrides].flat_map do |slot|
+    (binding[slot] || {}).filter_map do |construct, form|
+      next nil unless form.is_a?(String) && !form.empty?
+
+      unless RHOELLA::CONSTRUCTS.include?(construct)
+        next "#{name}: punctuation.#{slot}: #{construct.inspect} is not a construct of the rhoella grammar (#{RHOELLA::CONSTRUCTS.join(', ')})"
+      end
+      admitted = (data["constructs"][construct] || {})["forms"] || {}
+      if admitted.empty?
+        "#{name}: punctuation.#{slot}: #{code}/#{construct} admits no named forms"
+      elsif !admitted.key?(form)
+        "#{name}: punctuation.#{slot}: #{form.inspect} is not a form #{code}/#{construct} admits (#{admitted.keys.join(', ')})"
+      end
+    end
+  end
+end
+
+def punctuation_problems(name, binding)
+  where = "punctuation"
+  return ["#{name}: #{where}: not a mapping"] unless binding.is_a?(Hash)
+
+  problems = []
+  problems << "#{name}: #{where}: profile missing" unless binding["profile"].is_a?(String) && !binding["profile"].empty?
+  if binding.key?("variant") && !(binding["variant"].is_a?(String) && !binding["variant"].empty?)
+    problems << "#{name}: #{where}: variant #{binding["variant"].inspect} is not a non-empty string"
+  end
+  problems.concat(enum_problems(name, "#{where}.provenance", binding["provenance"], "punctuation_provenance"))
+  problems.concat(form_map_problems(name, "#{where}.forms", binding["forms"]))
+  problems.concat(form_map_problems(name, "#{where}.overrides", binding["overrides"]))
+  problems.concat(rhoella_problems(name, binding))
+  problems
+end
+
+def numbers_problems(name, numbers)
+  where = "numbers"
+  return ["#{name}: #{where}: not a mapping"] unless numbers.is_a?(Hash)
+
+  problems = enum_problems(name, "#{where}.decimal_sign", numbers["decimal_sign"], "decimal_sign")
+  problems.concat(enum_problems(name, "#{where}.provenance", numbers["provenance"], "provenance"))
+  problems
+end
+
 # Returns one problem string per defect; empty when the profile is valid.
 def profile_problems(name, doc)
   return ["#{name}: not a mapping"] unless doc.is_a?(Hash)
@@ -96,6 +185,8 @@ def profile_problems(name, doc)
   (doc["placement"] || []).each_with_index do |rule, index|
     problems.concat(placement_problems(name, rule, index))
   end
+  problems.concat(punctuation_problems(name, doc["punctuation"])) if doc.key?("punctuation")
+  problems.concat(numbers_problems(name, doc["numbers"])) if doc.key?("numbers")
   problems
 end
 
@@ -118,6 +209,8 @@ def valid_profile
     "labels" => [{ "element" => "note", "template" => "N%1" }],
     "xrefs" => [{ "target" => "clause", "template" => "%1" }],
     "placement" => [{ "element" => "figure_title", "position" => "below" }],
+    "punctuation" => { "profile" => "eng-Latn", "provenance" => "prescribed" },
+    "numbers" => { "decimal_sign" => "comma", "provenance" => "prescribed" },
   }
 end
 
@@ -131,9 +224,12 @@ def run_selftest
   bad["labels"] = [{ "element" => "sidecar", "template" => "x" }, { "element" => "note" }]
   bad["xrefs"] = [{ "target" => "chapter" }, { "target" => "appendix", "template" => "x" }]
   bad["placement"] = [{ "element" => "table_title", "position" => "middle" }]
+  bad["punctuation"] = { "variant" => "jis", "provenance" => "bogus" }
+  bad["numbers"] = { "decimal_sign" => "dot", "provenance" => "prescribed" }
   problems = profile_problems("selftest-bad", bad)
   abort "selftest: the validator accepted a bad profile" if problems.empty?
-  expected = %w[provenance numbering[0] numbering[0] lists.level[0] labels[0] labels[1] xrefs[1] placement[0]]
+  expected = %w[provenance numbering[0] numbering[0] lists.level[0] labels[0] labels[1]
+                xrefs[1] placement[0] punctuation punctuation.provenance numbers.decimal_sign]
   missing = expected.reject { |where| problems.any? { |p| p.include?(where) } }
   abort "selftest: not reported: #{missing.join(', ')}" unless missing.empty?
   abort "selftest: the missing key was not reported" unless problems.any? { |p| p.include?("missing required key title") }

@@ -9,6 +9,9 @@ diagram StandardDoc_DocumentStyle {
   include standard_document/document_style/XrefGrammar.lml
   include standard_document/document_style/PlacementRule.lml
   include standard_document/document_style/ProvenanceTier.lml
+  include standard_document/document_style/PunctuationProfileBinding.lml
+  include standard_document/document_style/PunctuationProvenance.lml
+  include standard_document/document_style/NumberConvention.lml
 
   association {
     owner DocumentStyle
@@ -38,6 +41,31 @@ diagram StandardDoc_DocumentStyle {
   association {
     owner DocumentStyle
     member ProvenanceTier
+    owner_type direct
+  }
+  association {
+    owner DocumentStyle
+    member PunctuationProfileBinding
+    owner_type direct
+  }
+  association {
+    owner DocumentStyle
+    member NumberConvention
+    owner_type direct
+  }
+  association {
+    owner PunctuationProfileBinding
+    member PunctuationFormChoice
+    owner_type direct
+  }
+  association {
+    owner PunctuationProfileBinding
+    member PunctuationProvenance
+    owner_type direct
+  }
+  association {
+    owner NumberConvention
+    member DecimalSign
     owner_type direct
   }
   association {
