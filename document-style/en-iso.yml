@@ -16,16 +16,22 @@ numbering:
     provenance: prescribed
   - target: clause
     scope: body
-    pattern: "%1.%2"
+    pattern: "%1"
+    ancestor_join: "."
     format: arabic
     restart: clause
-    provenance: prescribed   # abstractNum 3, numId 4 (Heading1..9 multilevel)
+    max_depth: 6
+    provenance: prescribed   # abstractNum 3, numId 4 (Heading1..9 multilevel);
+                             # the DIS multilevel defines nine levels, the
+                             # rendered documents reach six
   - target: clause
     scope: annex
-    pattern: "%1.%2"
+    pattern: "%1"
+    ancestor_join: "."
     format: arabic
     restart: annex
-    provenance: prescribed   # abstractNum 6 levels 1+ (A.1, A.1.1)
+    max_depth: 6
+    provenance: prescribed   # abstractNum 6 levels 1+ (A.1, A.1.1, …)
   - target: annex
     scope: body
     pattern: "%1"
@@ -140,7 +146,11 @@ xrefs:
   - target: table
     template: "Table %1"
   - target: formula
-    template: "Equation (%1)"
+    template: "Formula (%1)"
+  - target: note
+    template: "NOTE %1"
+  - target: example
+    template: "EXAMPLE %1"
   - target: page
     allowed: false
     informal_prefix: "see"
