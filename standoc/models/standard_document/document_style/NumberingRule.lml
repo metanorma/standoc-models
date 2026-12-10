@@ -102,6 +102,14 @@ enum NumberedObject {
       Notes.
     }
   }
+  note_to_entry {
+    definition {
+      Notes to terminological entries. ISO/IEC Directives Part 2, 16.5.9 and
+      Table 8: designated "Note 1 to entry", always numbered even when a
+      single note, and restarting in each terminological entry — unlike text
+      notes, a single one of which is unnumbered.
+    }
+  }
   term_entry {
     definition {
       Term entries within a clause.

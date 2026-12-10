@@ -92,6 +92,11 @@ enum ListMarker {
       Arabic numeral with a closing half-parenthesis, e.g. "1)".
     }
   }
+  lowerroman_paren {
+    definition {
+      Lowercase Roman numeral with a closing half-parenthesis, e.g. "(i)".
+    }
+  }
   none {
     definition {
       No marker.
