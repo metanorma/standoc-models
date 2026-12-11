@@ -28,6 +28,14 @@ class LabelRule {
       Whether the label occupies its own line. GB/T 1.1—2020 10.4.5.
     }
   }
+  +unnumbered_when_single: Boolean[0..1] {
+    definition {
+      Whether a single instance in its scope drops the number: ISO/IEC
+      Directives Part 2, 24.3 and 25.3 — a single note or example in a
+      subdivision is unnumbered. Notes to terminological entries are exempt:
+      always numbered, even a single one (16.5.9).
+    }
+  }
   +provenance: ProvenanceTier[0..1] {
     definition {
       Authority tier of this rule; overrides the profile-level provenance.
@@ -90,6 +98,12 @@ enum LabelledElement {
   key {
     definition {
       Figure keys.
+    }
+  }
+  warning {
+    definition {
+      Warning notices, e.g. "WARNING" leading the warning text (ISO/IEC
+      Directives Part 2, 18.4).
     }
   }
   footnote {

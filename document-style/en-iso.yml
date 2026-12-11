@@ -158,6 +158,7 @@ numbering:
 lists:
   max_depth: 3
   ordered_when_identified: true
+  restart: clause
   # DIR 2 23.4: when cross-references to list items are necessary a numbered
   # list shall be used, and its numbering restarts at each new clause or
   # subclause; the reference form is e.g. "3.1 b)". 23.3 Example 1 shows the
@@ -207,16 +208,27 @@ labels:
   - element: example
     template: "EXAMPLE %1"
     numbering: example
+    unnumbered_when_single: true
     provenance: prescribed
   # DIR 2 24.3: a single note in a subdivision is unnumbered
   - element: note
     template: "NOTE %1"
     numbering: note
+    unnumbered_when_single: true
     provenance: prescribed
   # DIR 2 16.5.9: always numbered, even a single note
   - element: note_to_entry
     template: "Note %1 to entry"
     numbering: note_to_entry
+    provenance: prescribed
+  # DIR 2 29.5.3: figure and table keys
+  - element: key
+    template: "Key"
+    provenance: prescribed
+  # DIR 2 18.4: warning notices, e.g. "WARNING — The use of this document…"
+  - element: warning
+    template: "WARNING"
+    title_separator: " — "
     provenance: prescribed
 xrefs:
   # DIR 2 22.4: "in accordance with Clause 4"; subclauses bare, e.g. 4.1.1

@@ -18,6 +18,12 @@ class ListHierarchy {
       enumerated marker instead of the symbol marker. GB/T 1.1—2020 7.5.3.
     }
   }
+  +restart: RestartScope[0..1] {
+    definition {
+      Where the ordered list numbering restarts. ISO/IEC Directives Part 2,
+      23.4: numbering restarts at each new clause or subclause.
+    }
+  }
 }
 
 class ListLevel {

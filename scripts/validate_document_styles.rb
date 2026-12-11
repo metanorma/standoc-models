@@ -18,7 +18,7 @@ ENUMS = {
   "marker" => %w[dash middot bullet loweralpha_paren arabic_paren
                  lowerroman_paren none],
   "element" => %w[example note note_to_entry figure subfigure table formula
-                  annex annex_obligation key footnote figure_footnote
+                  annex annex_obligation key warning footnote figure_footnote
                   table_footnote column part],
   "xref_target" => %w[chapter clause annex figure subfigure table formula example
                       note note_to_entry term_entry list_item column page],
@@ -67,10 +67,11 @@ def numbering_problems(name, rule, index)
 end
 
 def list_problems(name, lists)
+  problems = lists.is_a?(Hash) && lists["restart"] ? enum_problems(name, "lists", lists["restart"], "restart") : []
   levels = lists.is_a?(Hash) ? (lists["level"] || []) : []
   levels.each_with_index.flat_map do |level, index|
     where = "lists.level[#{index}]"
-    enum_problems(name, where, level["marker"], "marker") +
+    problems + enum_problems(name, where, level["marker"], "marker") +
       provenance_problems(name, where, level)
   end
 end
