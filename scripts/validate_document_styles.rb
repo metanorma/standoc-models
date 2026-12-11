@@ -176,6 +176,13 @@ def profile_problems(name, doc)
   (doc["numbering"] || []).each_with_index do |rule, index|
     problems.concat(numbering_problems(name, rule, index))
   end
+  # Rules for the same object and scope must differ by alternative name:
+  # that name is the only thing the document instance selects by.
+  (doc["numbering"] || []).map { |rule| [rule["target"], rule["scope"], rule["alternative"]] }
+    .tally.select { |_, count| count > 1 }.each_key do |key|
+    where = key.compact.join("/")
+    problems << "#{name}: numbering: duplicate rule for #{where}"
+  end
   problems.concat(list_problems(name, doc["lists"]))
   (doc["labels"] || []).each_with_index do |rule, index|
     problems.concat(label_problems(name, rule, index))
@@ -220,6 +227,7 @@ def run_selftest
   bad["provenance"] = "bogus"
   bad["numbering"].first["target"] = "nope"
   bad["numbering"].first.delete("pattern")
+  bad["numbering"] << bad["numbering"].first.dup
   bad["lists"]["level"].first["marker"] = "asterisk"
   bad.delete("title")
   bad["labels"] = [{ "element" => "sidecar", "template" => "x" }, { "element" => "note" }]
@@ -230,7 +238,8 @@ def run_selftest
   problems = profile_problems("selftest-bad", bad)
   abort "selftest: the validator accepted a bad profile" if problems.empty?
   expected = %w[provenance numbering[0] numbering[0] lists.level[0] labels[0] labels[1]
-                xrefs[1] placement[0] punctuation punctuation.provenance numbers.decimal_sign]
+                xrefs[1] placement[0] punctuation punctuation.provenance numbers.decimal_sign
+                duplicate\ rule]
   missing = expected.reject { |where| problems.any? { |p| p.include?(where) } }
   abort "selftest: not reported: #{missing.join(', ')}" unless missing.empty?
   abort "selftest: the missing key was not reported" unless problems.any? { |p| p.include?("missing required key title") }

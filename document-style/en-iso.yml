@@ -61,6 +61,16 @@ numbering:
     format: arabic
     restart: document
     provenance: prescribed
+  # DIR 2 28.3.1: figures may instead be numbered with a clause prefix, the
+  # second number denoting the sequence in the clause; consistent within a
+  # series. The document instance selects the alternative by name.
+  - target: figure
+    scope: body
+    pattern: "%1.%2"
+    format: arabic
+    restart: clause
+    alternative: clause_prefixed
+    provenance: prescribed
   - target: figure
     scope: annex
     pattern: "%1.%2"
@@ -81,6 +91,14 @@ numbering:
     format: arabic
     restart: document
     provenance: prescribed
+  # DIR 2 29.3: tables may likewise be numbered with a clause prefix
+  - target: table
+    scope: body
+    pattern: "%1.%2"
+    format: arabic
+    restart: clause
+    alternative: clause_prefixed
+    provenance: prescribed
   - target: table
     scope: annex
     pattern: "%1.%2"
@@ -94,6 +112,14 @@ numbering:
     pattern: "(%1)"
     format: arabic
     restart: document
+    provenance: prescribed
+  # DIR 2 27.3: formulae may instead be numbered with a clause prefix
+  - target: formula
+    scope: body
+    pattern: "(%1.%2)"
+    format: arabic
+    restart: clause
+    alternative: clause_prefixed
     provenance: prescribed
   # DIR 2 27.3: restarts and is preceded by the annex letter — Formula (A.1)
   - target: formula
@@ -185,15 +211,21 @@ lists:
       terminator: "."
       provenance: authored_default
 labels:
+  # DIR 2 28.3.1: a figure continued over several pages repeats its
+  # designation followed by "(1 of #)"
   - element: figure
     template: "Figure %1"
     numbering: figure
     title_separator: " — "
+    continuation: "Figure %1 (%2 of %3)"
     provenance: authored_default
+  # DIR 2 29.3: a table continued over several pages is marked
+  # "(continued)"; "(1 of #)" is the other permitted form
   - element: table
     template: "Table %1"
     numbering: table
     title_separator: " — "
+    continuation: "Table %1 (continued)"
     provenance: authored_default
   - element: annex
     template: "Annex %1"
