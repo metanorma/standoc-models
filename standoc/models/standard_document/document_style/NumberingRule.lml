@@ -51,6 +51,18 @@ class NumberingRule {
       at each depth.
     }
   }
+  +alternative: String[0..1] {
+    definition {
+      Name of a permitted alternative numbering system for this object and
+      scope. The unnamed rule is the default; a profile may carry several
+      alternative rules distinguished by name, and the document instance
+      selects one by name — an undeclared name is a validation error.
+      ISO/IEC Directives Part 2, 27.3, 28.3.1 and 29.3: formulae, figures
+      and tables may be numbered with a clause prefix instead of
+      continuously, and the numbering system chosen shall be consistent
+      within any given series.
+    }
+  }
   +provenance: ProvenanceTier[0..1] {
     definition {
       Authority tier of this rule; overrides the profile-level provenance.

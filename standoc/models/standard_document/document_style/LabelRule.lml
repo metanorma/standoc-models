@@ -36,6 +36,15 @@ class LabelRule {
       always numbered, even a single one (16.5.9).
     }
   }
+  +continuation: String[0..1] {
+    definition {
+      Label form when the element continues over pages; %1 is the number,
+      %2 the page index and %3 the page count, e.g. "Figure %1 (%2 of %3)"
+      or "Table %1 (continued)". ISO/IEC Directives Part 2, 28.3.1 and
+      29.3. The pagination layer decides when a continuation occurs; the
+      profile states what it reads.
+    }
+  }
   +provenance: ProvenanceTier[0..1] {
     definition {
       Authority tier of this rule; overrides the profile-level provenance.
