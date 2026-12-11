@@ -3,8 +3,10 @@ title: JIS Z 8301:2019 document style (規格の構造及び作成方法)
 language:
   - ja
 provenance: authored_default   # skeleton: values marked prescribed are verified; the rest await the JDT 2026 extraction (metanorma-jis#619)
-punctuation_profile: ja
-punctuation_variant: jis   # the standards tradition; koumbun is the other nameable choice
+punctuation:
+  profile: jpn-Jpan
+  variant: jis   # the standards tradition; koumbun is the other nameable choice
+  provenance: prescribed
 numbering:
   - target: clause
     scope: body

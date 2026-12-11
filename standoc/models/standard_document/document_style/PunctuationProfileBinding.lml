@@ -1,0 +1,72 @@
+class PunctuationProfileBinding {
+  definition {
+    The binding between a document style and a locale punctuation profile
+    (rhoella): which written-language profile this style pairs with, which
+    of its nameable traditions, and which of its own admitted forms the
+    style selects. Punctuation bytes live in the profile, never here.
+  }
+  +profile: String[1..1] {
+    definition {
+      Written-language code of the punctuation profile (ISO 24229 shape:
+      language-script-region, e.g. jpn-Jpan, zho-Hans, zho-Hant-TW,
+      zho-Hant-HK, eng-Latn). Resolves through rhoella's resolution order:
+      the host-wired sealed sets first (a renderer may carry its own —
+      user-defined profiles are first-class, sealed like the shipped ones),
+      then the shipped profiles.
+    }
+  }
+  +variant: String[0..1] {
+    definition {
+      Nameable tradition within the profile: a locale may carry several
+      (jpn-Jpan carries jis and koumbun; zho-Hant-HK carries
+      chinese_traditional and english_influenced), and the variant names
+      which one this style pairs with. Absent = the profile's own default
+      variant. Every name must be one the profile carries; an unknown name
+      is a validation error, never a silent pick.
+    }
+  }
+  +forms: PunctuationFormChoice[0..*] {
+    definition {
+      The style's per-construct choices among the forms the profile admits:
+      one entry per construct, mapping it to a form named by that
+      construct's own forms: map (quote to corner, 夾注號 to the 甲式
+      parens form). A construct without a forms: map admits no choice and
+      takes no entry.
+    }
+  }
+  +overrides: PunctuationFormChoice[0..*] {
+    definition {
+      The document's authored choices: the FOURTH provenance tier, above
+      every profile value. A document instance may carry a binding of its
+      own with this map filled, and the document always wins — but only by
+      selecting among the forms the profile admits: the profile never
+      invents a choice and never hard-locks one. This preserves what
+      metanorma allows today: mark choices stay changeable at the document
+      level.
+    }
+  }
+  +provenance: PunctuationProvenance[1..1] {
+    definition {
+      Authority tier of this binding's choices.
+    }
+  }
+}
+
+class PunctuationFormChoice {
+  definition {
+    One named choice: the punctuation construct and the form selected for
+    it. The construct names are rhoella's fixed construct inventory
+    (sentence, pause, quote, parenthetical, range, dash, ellipsis, ...),
+    so two locales are read through the same paths.
+  }
+  +construct: String[1..1] {
+    definition {
+      A construct of the rhoella punctuation grammar.
+    }
+  }
+  +form: String[1..1] {
+    definition {
+      A name in that construct's own forms: map.
+    }
+  }
+}

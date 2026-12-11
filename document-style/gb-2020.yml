@@ -3,7 +3,9 @@ title: GB/T 1.1—2020 document style (标准化文件的结构和起草)
 language:
   - zh
 provenance: prescribed
-punctuation_profile: zh-CN
+punctuation:
+  profile: zho-Hans
+  provenance: prescribed
 numbering:
   - target: clause
     scope: body

@@ -3,7 +3,17 @@ title: ISO/IEC Directives Part 2 document style (English)
 language:
   - en
 provenance: current_flavour   # matches what the iso flavour renders today
-punctuation_profile: en
+punctuation:
+  profile: eng-Latn
+  provenance: current_flavour
+numbers:
+  # ISO/IEC Directives, Part 2:2021, 9.1: "The decimal sign shall be a comma
+  # on the line in all language versions." The Directives' own English text
+  # practices it (4,8; 0,0). A document instance may carry its own
+  # convention: the comma/point choice stays changeable at the document
+  # level, as metanorma allows today.
+  decimal_sign: comma
+  provenance: prescribed
 numbering:
   # The introduction's subclauses number 0.1, 0.2 (DIR 2 13.4); the ISO DIS
   # template binds IntroHeading1..9 to a dedicated multilevel whose first
