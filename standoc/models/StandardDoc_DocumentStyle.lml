@@ -65,6 +65,16 @@ diagram StandardDoc_DocumentStyle {
   }
   association {
     owner NumberConvention
+    member DecimalSignChoice
+    owner_type direct
+  }
+  association {
+    owner DecimalSignChoice
+    member DecimalSignForm
+    owner_type direct
+  }
+  association {
+    owner DecimalSignChoice
     member DecimalSign
     owner_type direct
   }
