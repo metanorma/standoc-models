@@ -9,12 +9,16 @@ punctuation:
   profile: eng-Latn
   provenance: current_flavour
 numbers:
-  # ISO/IEC Directives, Part 2:2021, 9.1: "The decimal sign shall be a comma
-  # on the line in all language versions." The Directives' own English text
-  # practices it (4,8; 0,0). A document instance may carry its own
-  # convention: the comma/point choice stays changeable at the document
-  # level, as metanorma allows today.
-  decimal_sign: comma
+  # Published ISO documents use both decimal signs. The forms name each
+  # admitted sign with its evidence; a document instance chooses among
+  # them, and the comma is only the Directives-stated default.
+  decimal_sign:
+    default: comma
+    forms:
+      comma:
+        authority: "ISO/IEC Directives, Part 2:2021, 9.1 — the comma for the Directives' own text (its pages write 4,8; 0,0)"
+      point:
+        authority: "published ISO standards that codify existing practice or arrive through joint development (3.14)"
   provenance: prescribed
 numbering:
   # The introduction's subclauses number 0.1, 0.2 (DIR 2 13.4); the ISO DIS

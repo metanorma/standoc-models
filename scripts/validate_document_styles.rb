@@ -160,8 +160,25 @@ def numbers_problems(name, numbers)
   where = "numbers"
   return ["#{name}: #{where}: not a mapping"] unless numbers.is_a?(Hash)
 
-  problems = enum_problems(name, "#{where}.decimal_sign", numbers["decimal_sign"], "decimal_sign")
-  problems.concat(enum_problems(name, "#{where}.provenance", numbers["provenance"], "provenance"))
+  problems = enum_problems(name, "#{where}.provenance", numbers["provenance"], "provenance")
+  choice = numbers["decimal_sign"]
+  unless choice.is_a?(Hash)
+    return problems + ["#{name}: #{where}.decimal_sign: must be a named-forms mapping"]
+  end
+
+  forms = choice["forms"]
+  form_names = forms.is_a?(Hash) ? forms.keys : []
+  if form_names.empty?
+    problems << "#{name}: #{where}.decimal_sign.forms: must name at least one admitted sign"
+  else
+    form_names.each do |sign|
+      problems.concat(enum_problems(name, "#{where}.decimal_sign.forms", sign, "decimal_sign"))
+    end
+    problems.concat(enum_problems(name, "#{where}.decimal_sign.default", choice["default"], "decimal_sign"))
+    if !choice["default"].nil? && !form_names.include?(choice["default"])
+      problems << "#{name}: #{where}.decimal_sign.default: #{choice['default'].inspect} names no admitted form"
+    end
+  end
   problems
 end
 
@@ -218,7 +235,9 @@ def valid_profile
     "xrefs" => [{ "target" => "clause", "template" => "%1" }],
     "placement" => [{ "element" => "figure_title", "position" => "below" }],
     "punctuation" => { "profile" => "eng-Latn", "provenance" => "prescribed" },
-    "numbers" => { "decimal_sign" => "comma", "provenance" => "prescribed" },
+    "numbers" => { "decimal_sign" => { "default" => "comma",
+                                         "forms" => { "comma" => {}, "point" => {} } },
+                   "provenance" => "prescribed" },
   }
 end
 
@@ -234,7 +253,8 @@ def run_selftest
   bad["xrefs"] = [{ "target" => "chapter" }, { "target" => "appendix", "template" => "x" }]
   bad["placement"] = [{ "element" => "table_title", "position" => "middle" }]
   bad["punctuation"] = { "variant" => "jis", "provenance" => "bogus" }
-  bad["numbers"] = { "decimal_sign" => "dot", "provenance" => "prescribed" }
+  bad["numbers"] = { "decimal_sign" => { "default" => "slash", "forms" => { "dot" => {} } },
+                     "provenance" => "prescribed" }
   problems = profile_problems("selftest-bad", bad)
   abort "selftest: the validator accepted a bad profile" if problems.empty?
   expected = %w[provenance numbering[0] numbering[0] lists.level[0] labels[0] labels[1]

@@ -3,14 +3,51 @@ class NumberConvention {
     Numeric-value formatting conventions: the number renderer's domain,
     deliberately outside the locale punctuation profile. Pure data.
   }
-  +decimal_sign: DecimalSign[1..1] {
+  +decimal_sign: DecimalSignChoice[1..1] {
     definition {
-      The decimal sign the document's numerical values use.
+      The decimal signs the style admits, and which of them a document
+      uses when it declares none.
     }
   }
   +provenance: ProvenanceTier[1..1] {
     definition {
       Authority tier of the convention.
+    }
+  }
+}
+
+class DecimalSignChoice {
+  definition {
+    The named decimal-sign choices: one entry per admitted sign, the way
+    a punctuation construct carries its named forms. Published ISO
+    documents use both the comma and the point; a style that admitted
+    only one would misdescribe the corpus it names.
+  }
+  +default: DecimalSign[1..1] {
+    definition {
+      The sign a document uses when it declares none. Names one of the
+      forms.
+    }
+  }
+  +forms: DecimalSignForm[1..*] {
+    definition {
+      The admitted signs, each named.
+    }
+  }
+}
+
+class DecimalSignForm {
+  definition {
+    One admitted decimal sign.
+  }
+  +name: DecimalSign[1..1] {
+    definition {
+      The sign's name in the choice map.
+    }
+  }
+  +authority: String[0..1] {
+    definition {
+      The evidence or rule that admits the sign.
     }
   }
 }
@@ -21,14 +58,13 @@ enum DecimalSign {
   }
   comma {
     definition {
-      The comma on the line. ISO/IEC Directives, Part 2:2021, 9.1:
-      "The decimal sign shall be a comma on the line in all language
-      versions."
+      The comma on the line. ISO/IEC Directives, Part 2:2021, 9.1
+      states it for the Directives' own text.
     }
   }
   point {
     definition {
-      The full stop on the line.
+      The full stop on the line. Widely used in published ISO standards.
     }
   }
 }
