@@ -147,11 +147,13 @@ OlBody =
 OlAttributes =
     BlockAttributes,
     ## Type of numbering to be applied to the list items: one of the five named
-    ## numbering styles, or a renderer-native numbering format string passed
+    ## numbering styles, `boxed` (numbers shown in a frame, as in GB/T 1.1—2020), or a renderer-native numbering format string passed
     ## through for the target rendering language to expand (e.g. xml2rfc v2
-    ## format strings such as "R%d", carried through by metanorma-ietf)
+    ## format strings such as "R%d", carried through by metanorma-ietf).
+    ## The values `nobullet`, `no-bullet` and `none` do not number the list
+    ## items: they suppress the list markers in rendering.
     attribute type { ( "roman" | "alphabet" | "arabic" |
-                       "roman_upper" | "alphabet_upper" | text ) }?,
+                       "roman_upper" | "alphabet_upper" | "boxed" | text ) }?,
     DisplayDirective?
 
 DlAttributes =
