@@ -1029,7 +1029,7 @@ Clause-Section =
     (
       (
         ## Block content, mutually exclusive  with subclauses
-        BasicBlock+ |
+        (BasicBlock | floating-title)+ |
         ## Specification of machine-readable change outlined in this section,
         ## used in document amendments
         amend
@@ -1055,7 +1055,7 @@ Annex-Section-Body =
     section-title?,
     (
       ## Hanging paragraphs: Annexes permit top-level blocks that are not part of a subsection
-      ( BasicBlock* ),
+      ( (BasicBlock | floating-title)* ),
       ## Subclauses of the annex: these can include terms, definitions, and references
        (annex-subsection | terms | definitions | references | floating-title )*
     )
@@ -1536,6 +1536,8 @@ floating-title =
     RequiredId,
     ## The ostensive depth of the floating title in the clause hierarchy: which level heading it should be presented as
     attribute depth { xsd:int },
+    ## Semantic class of the floating title
+    attribute type { text }?,
     ## Textual content of the floating title
     TextElement*
 }

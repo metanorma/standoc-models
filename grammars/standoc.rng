@@ -1957,9 +1957,11 @@ are siblings to subclauses (hanging paragraphs)</a:documentation>
     <choice>
       <choice>
         <oneOrMore>
-          <ref name="BasicBlock">
+          <choice>
             <a:documentation>Block content, mutually exclusive  with subclauses</a:documentation>
-          </ref>
+            <ref name="BasicBlock"/>
+            <ref name="floating-title"/>
+          </choice>
         </oneOrMore>
         <ref name="amend">
           <a:documentation>Specification of machine-readable change outlined in this section,
@@ -2005,7 +2007,10 @@ used in document amendments</a:documentation>
     <group>
       <zeroOrMore>
         <a:documentation>Hanging paragraphs: Annexes permit top-level blocks that are not part of a subsection</a:documentation>
-        <ref name="BasicBlock"/>
+        <choice>
+          <ref name="BasicBlock"/>
+          <ref name="floating-title"/>
+        </choice>
       </zeroOrMore>
       <zeroOrMore>
         <choice>
@@ -2854,6 +2859,11 @@ links within an SVG file, so that the SVG file can hyperlink to anchors within t
         <a:documentation>The ostensive depth of the floating title in the clause hierarchy: which level heading it should be presented as</a:documentation>
         <data type="int"/>
       </attribute>
+      <optional>
+        <attribute name="type">
+          <a:documentation>Semantic class of the floating title</a:documentation>
+        </attribute>
+      </optional>
       <zeroOrMore>
         <ref name="TextElement">
           <a:documentation>Textual content of the floating title</a:documentation>
