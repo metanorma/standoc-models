@@ -355,8 +355,10 @@ TdBody =
     (
       ## Table cell is a block
       (TextElement | fn )* |
-      ## Table cell contains a block
-      (paragraph-with-footnote | key | ul | ol | figure)+
+      ## Table cell contains a block; a bare pre is an untitled literal
+      ## block (metanorma#1616: an AsciiDoc a| cell literal without a
+      ## caption is preformatted text, not a numbered figure)
+      (paragraph-with-footnote | key | ul | ol | figure | pre)+
     )
 
 ThBody =

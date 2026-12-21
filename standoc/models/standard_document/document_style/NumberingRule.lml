@@ -42,6 +42,27 @@ class NumberingRule {
       (subfigures); tables, none.
     }
   }
+  +ancestor_join: String[0..1] {
+    definition {
+      The separator inserted between consecutive ancestor numbers when the
+      number subdivides: with pattern "%1" and ancestor_join ".", depth 3
+      renders %1.%2.%3. Declaring it generalizes the rule to every depth up
+      to max_depth; without it, the pattern states the full number verbatim
+      at each depth.
+    }
+  }
+  +alternative: String[0..1] {
+    definition {
+      Name of a permitted alternative numbering system for this object and
+      scope. The unnamed rule is the default; a profile may carry several
+      alternative rules distinguished by name, and the document instance
+      selects one by name — an undeclared name is a validation error.
+      ISO/IEC Directives Part 2, 27.3, 28.3.1 and 29.3: formulae, figures
+      and tables may be numbered with a clause prefix instead of
+      continuously, and the numbering system chosen shall be consistent
+      within any given series.
+    }
+  }
   +provenance: ProvenanceTier[0..1] {
     definition {
       Authority tier of this rule; overrides the profile-level provenance.
@@ -91,6 +112,14 @@ enum NumberedObject {
   note {
     definition {
       Notes.
+    }
+  }
+  note_to_entry {
+    definition {
+      Notes to terminological entries. ISO/IEC Directives Part 2, 16.5.9 and
+      Table 8: designated "Note 1 to entry", always numbered even when a
+      single note, and restarting in each terminological entry — unlike text
+      notes, a single one of which is unnumbered.
     }
   }
   term_entry {

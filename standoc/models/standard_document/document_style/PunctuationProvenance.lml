@@ -1,0 +1,28 @@
+enum PunctuationProvenance {
+  definition {
+    Authority tier of a punctuation binding's choices. Mirrors the four
+    provenance tiers of the rhoella punctuation loader.
+  }
+  prescribed {
+    definition {
+      Mandated by the cited standard.
+    }
+  }
+  current_flavour {
+    definition {
+      Matches what the flavour renders today; not standard-mandated.
+    }
+  }
+  authored_default {
+    definition {
+      Placeholder chosen by the profile author pending verification.
+    }
+  }
+  document {
+    definition {
+      Authored by the document instance itself: the highest tier, above
+      every profile value. A document binding with this tier carries the
+      document's own choices, and the document always wins.
+    }
+  }
+}

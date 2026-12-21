@@ -16,14 +16,17 @@ FLAVORS := $(shell cat flavors.txt)
 all: $(FLAVORS)
 
 # generate every flavour's diagrams; the ELK layout renders SVG in-process,
-# no graphviz (lutaml-diagram#3)
+# no graphviz (lutaml-diagram#3). The render goes through scripts/render_lml.rb
+# because two gems ship a `lutaml-lml` executable — lutaml-diagram's takes
+# `generate`, lutaml >= 0.12.5's answers "expected export, verify or import" —
+# and which one the bin name resolves to is not ours to control.
 define FLAVOR_RULES
 $(1): $(1)-images
 .PHONY: $(1)-images
 $(1)-images: $$(patsubst $(1)/models/%.lml,$(1)/images/%.svg,$$(wildcard $(1)/models/*.lml))
 $(1)/images/%.svg: $(1)/models/%.lml
 	@mkdir -p $(1)/images
-	lutaml-lml generate $$< --layout elk -o $$@ -t svg
+	bundle exec ruby scripts/render_lml.rb $$< --layout elk -o $$@ -t svg
 endef
 $(foreach f,$(FLAVORS),$(eval $(call FLAVOR_RULES,$(f))))
 

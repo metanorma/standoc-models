@@ -85,6 +85,11 @@ enum XrefTarget {
       Notes.
     }
   }
+  note_to_entry {
+    definition {
+      Notes to terminological entries.
+    }
+  }
   term_entry {
     definition {
       Term entries.

@@ -55,10 +55,19 @@ class DocumentStyle {
       Placement of captions, unit statements, notes, footnotes and page furniture.
     }
   }
-  +punctuation_profile: String[0..1] {
+  +punctuation: PunctuationProfileBinding[0..1] {
     definition {
-      Identifier of the locale punctuation profile (rhoella) this document style
-      pairs with. Punctuation bytes live there, never here.
+      The locale punctuation profile (rhoella) this document style pairs
+      with, and its nameable choices. Punctuation bytes live there, never
+      here.
+    }
+  }
+  +numbers: NumberConvention[0..1] {
+    definition {
+      Numeric-value formatting: the number renderer's domain, and
+      deliberately not a locale profile property. A document instance may
+      carry its own convention, so the comma/point choice stays changeable
+      at the document level, as metanorma allows today.
     }
   }
 }
