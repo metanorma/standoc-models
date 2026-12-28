@@ -77,10 +77,10 @@ HTML per flavour with `lutaml-xsd` and publishes them to GitHub Pages.
 
 == Vendoring
 
-Flavour gems vendor the compiled RNG (`grammars/copy.sh`, run from a
-workspace with gem checkouts as siblings). Vendored copies keep their
-legacy `isodoc*.rng` filenames because gem code loads those paths; the
-bridge retires with generated-schema loading (issue #181).
+`grammars/copy.sh` vendors the shared Semantic XML entry point
+(`standoc-compile.rng`) and its sibling schemas into
+`metanorma-standoc/lib/metanorma/validate`. It accepts an explicit destination
+directory for packaging. The entry point supplies the Standoc namespace.
 
 == Where work happens
 

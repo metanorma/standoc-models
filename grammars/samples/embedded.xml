@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="generic">
+  <bibdata>
+    <title>Repeated sections and embedded rendering</title>
+    <docidentifier>Sample</docidentifier>
+  </bibdata>
+  <sections>
+    <clause id="scope">
+      <title id="heading">Scope</title>
+      <fmt-title id="rendered" depth="1"><semx element="autonum" source="scope">1</semx><tab/><semx element="title" source="heading">Scope</semx></fmt-title>
+      <fmt-xref-label>Clause 1</fmt-xref-label>
+      <p id="intro">See <xref target="scope"/><semx element="xref" source="intro"><fmt-xref target="scope">Clause 1</fmt-xref></semx>.</p>
+    </clause>
+  </sections>
+  <sections>
+    <clause id="second">
+      <figure id="fig">
+        <name id="caption">Example</name>
+        <fmt-name><semx element="name" source="caption">Example</semx></fmt-name>
+        <p id="art">A figure</p>
+      </figure>
+    </clause>
+  </sections>
+</metanorma>

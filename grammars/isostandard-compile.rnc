@@ -1,8 +1,1 @@
-include "relaton-iso.rnc" { }
-include "isostandard.rnc" {
-
-}
-
-# end overrides
-
-
+include "standoc-compile.rnc" { }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<grammar xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0" xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+<grammar xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0" xmlns:unitsml="https://schema.unitsml.org/unitsml/1.0" xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
   <!--
     ALERT: cannot have root comments, because of https://github.com/metanorma/metanorma/issues/437
     
@@ -15,7 +15,7 @@
     be omitted; freely positioned alternatives may be replaced
     with strict ordering
     
-    DO NOT introduce a namespace here. We do not want a distinct namespace
+    DO NOT introduce a default namespace here. We do not want a distinct namespace
     for these elements, and a distinct namespace for any grammar inheriting
     these elements; we just want one namespace for any child grammars
     of this.
@@ -179,34 +179,106 @@ the type attribute defaults to `review` for reviews</a:documentation>
         </oneOrMore>
       </element>
     </define>
+    <define name="index">
+      <element name="index">
+        <optional>
+          <attribute name="to">
+            <ref name="IdRefType"/>
+          </attribute>
+        </optional>
+        <optional>
+          <attribute name="primary">
+            <data type="boolean"/>
+          </attribute>
+        </optional>
+        <ref name="index-primary"/>
+        <optional>
+          <ref name="index-secondary"/>
+        </optional>
+        <optional>
+          <ref name="index-tertiary"/>
+        </optional>
+      </element>
+    </define>
+    <define name="quote-source">
+      <element name="source">
+        <choice>
+          <ref name="erefType"/>
+          <group>
+            <optional>
+              <attribute name="normative">
+                <data type="boolean"/>
+              </attribute>
+            </optional>
+            <optional>
+              <attribute name="citeas"/>
+            </optional>
+            <attribute name="type">
+              <ref name="ReferenceFormat"/>
+            </attribute>
+            <optional>
+              <attribute name="alt"/>
+            </optional>
+            <optional>
+              <attribute name="displayFormat"/>
+            </optional>
+            <optional>
+              <attribute name="relative"/>
+            </optional>
+            <optional>
+              <attribute name="bibitemid">
+                <ref name="IdRefType"/>
+              </attribute>
+            </optional>
+            <optional>
+              <attribute name="uri">
+                <data type="anyURI"/>
+              </attribute>
+            </optional>
+            <zeroOrMore>
+              <ref name="locality"/>
+            </zeroOrMore>
+            <optional>
+              <ref name="date"/>
+            </optional>
+            <text/>
+          </group>
+        </choice>
+      </element>
+    </define>
     <define name="section-title">
       <a:documentation>Title(s) of a clause</a:documentation>
-      <element name="title">
-        <a:documentation>Title proper for a clause. Footnotes on section headings are admitted
-(metanorma-model-iso#154)</a:documentation>
-        <ref name="RequiredId"/>
-        <zeroOrMore>
-          <choice>
-            <ref name="TextElement"/>
-            <ref name="fn"/>
-          </choice>
-        </zeroOrMore>
-      </element>
+      <choice>
+        <group>
+          <ref name="SemanticTitle"/>
+          <optional>
+            <ref name="EmbeddedTitle"/>
+          </optional>
+        </group>
+        <ref name="EmbeddedTitle"/>
+      </choice>
       <zeroOrMore>
-        <element name="variant-title">
-          <a:documentation>Alternate title for a clause</a:documentation>
-          <ref name="RequiredId"/>
-          <ref name="TypedTitleString"/>
-        </element>
+        <ref name="EmbeddedLabel"/>
       </zeroOrMore>
     </define>
     <define name="tname">
-      <element name="name">
-        <ref name="RequiredId"/>
-        <oneOrMore>
-          <ref name="NestedTextElement"/>
-        </oneOrMore>
-      </element>
+      <choice>
+        <group>
+          <element name="name">
+            <ref name="RequiredId"/>
+            <oneOrMore>
+              <ref name="NestedTextElement"/>
+            </oneOrMore>
+          </element>
+          <optional>
+            <ref name="EmbeddedName"/>
+          </optional>
+        </group>
+        <ref name="EmbeddedName"/>
+      </choice>
+      <zeroOrMore>
+        <ref name="EmbeddedLabel"/>
+      </zeroOrMore>
     </define>
     <define name="UlBody">
       <optional>
@@ -228,6 +300,13 @@ the type attribute defaults to `review` for reviews</a:documentation>
         <a:documentation>Bibliographic source for the information in the list.
 Sources are currently only rendered in metanorma-plateau</a:documentation>
       </ref>
+      <optional>
+        <element name="fmt-ul">
+          <oneOrMore>
+            <ref name="BasicBlock"/>
+          </oneOrMore>
+        </element>
+      </optional>
     </define>
     <define name="OlBody">
       <optional>
@@ -249,9 +328,22 @@ Sources are currently only rendered in metanorma-plateau</a:documentation>
         <a:documentation>Bibliographic source for the information in the list.
 Sources are currently only rendered in metanorma-plateau</a:documentation>
       </ref>
+      <optional>
+        <element name="fmt-ol">
+          <oneOrMore>
+            <ref name="BasicBlock"/>
+          </oneOrMore>
+        </element>
+      </optional>
     </define>
     <define name="OlAttributes">
-      <a:documentation>NOTE: `start` attribute is not included by default, because of problems it raises with DOC output</a:documentation>
+      <optional>
+        <attribute name="group"/>
+      </optional>
+      <optional>
+        <attribute name="start"/>
+      </optional>
+      <ref name="ListLayout"/>
       <ref name="BlockAttributes"/>
       <optional>
         <attribute name="type">
@@ -274,6 +366,10 @@ format strings such as "R%d", carried through by metanorma-ietf)</a:documentatio
       </optional>
     </define>
     <define name="DlAttributes">
+      <optional>
+        <attribute name="newline"/>
+      </optional>
+      <ref name="ListLayout"/>
       <ref name="BlockAttributes"/>
     </define>
     <define name="DlBody">
@@ -377,6 +473,9 @@ reqt, attach to the definition that governs (metanorma-model-iso#160)</a:documen
           <a:documentation>Notes specific to this block</a:documentation>
         </ref>
       </zeroOrMore>
+      <zeroOrMore>
+        <ref name="example"/>
+      </zeroOrMore>
       <ref name="BlockSource">
         <a:documentation>A source for the table</a:documentation>
       </ref>
@@ -404,8 +503,25 @@ and is intended to be referenced by a callout within the source code</a:document
       <ref name="BlockSource">
         <a:documentation>A source for the block</a:documentation>
       </ref>
+      <optional>
+        <element name="fmt-sourcecode">
+          <ref name="OptionalId"/>
+          <zeroOrMore>
+            <choice>
+              <text/>
+              <ref name="callout"/>
+              <ref name="span"/>
+              <ref name="table"/>
+              <ref name="dl"/>
+            </choice>
+          </zeroOrMore>
+        </element>
+      </optional>
     </define>
     <define name="FigureBody">
+      <zeroOrMore>
+        <ref name="source"/>
+      </zeroOrMore>
       <optional>
         <ref name="tname">
           <a:documentation>The caption of the block</a:documentation>
@@ -426,6 +542,9 @@ and is intended to be referenced by a callout within the source code</a:document
             <a:documentation>figures can contain discursive art</a:documentation>
           </ref>
         </oneOrMore>
+        <oneOrMore>
+          <ref name="TextElement"/>
+        </oneOrMore>
         <zeroOrMore>
           <ref name="figure">
             <a:documentation>subfigures, nested directly within a figure</a:documentation>
@@ -440,19 +559,34 @@ and is intended to be referenced by a callout within the source code</a:document
           <a:documentation>Footnotes specific to the figure</a:documentation>
         </ref>
       </zeroOrMore>
-      <optional>
-        <ref name="key">
-          <a:documentation>An key defining any symbols used in the figure</a:documentation>
-        </ref>
-      </optional>
-      <zeroOrMore>
-        <ref name="note">
-          <a:documentation>Notes whose scope is the current block</a:documentation>
-        </ref>
-      </zeroOrMore>
+      <choice>
+        <a:documentation>A definition list may follow the notes in M3AAWG documents.</a:documentation>
+        <group>
+          <optional>
+            <ref name="key"/>
+          </optional>
+          <zeroOrMore>
+            <ref name="note"/>
+          </zeroOrMore>
+        </group>
+        <group>
+          <zeroOrMore>
+            <ref name="note"/>
+          </zeroOrMore>
+          <ref name="dl"/>
+        </group>
+      </choice>
       <ref name="BlockSource">
         <a:documentation>A source for the block</a:documentation>
       </ref>
+      <optional>
+        <element name="fmt-figure">
+          <ref name="OptionalId"/>
+          <oneOrMore>
+            <ref name="BasicBlock"/>
+          </oneOrMore>
+        </element>
+      </optional>
     </define>
     <define name="FigureNoIdBody">
       <optional>
@@ -553,6 +687,12 @@ not normally applicable to block attribution, and omitted by the generator for b
     </define>
     <define name="sections">
       <element name="sections">
+        <zeroOrMore>
+          <choice>
+            <ref name="note"/>
+            <ref name="admonition"/>
+          </choice>
+        </zeroOrMore>
         <oneOrMore>
           <choice>
             <ref name="clause"/>
@@ -560,6 +700,7 @@ not normally applicable to block attribution, and omitted by the generator for b
             <ref name="term-clause"/>
             <ref name="definitions"/>
             <ref name="floating-title"/>
+            <ref name="floating-section-title"/>
           </choice>
         </oneOrMore>
       </element>
@@ -794,6 +935,9 @@ and `default` for the fallback. The presence of an altsource tagged `default` is
     </define>
     <define name="ImageAttributes">
       <optional>
+        <attribute name="align"/>
+      </optional>
+      <optional>
         <ref name="MediaAttributes">
           <a:documentation>If the image contains altsource, the media attributes are given on each of the altsource elements instead of the root node</a:documentation>
         </ref>
@@ -814,6 +958,53 @@ and `default` for the fallback. The presence of an altsource tagged `default` is
     </define>
   </include>
   <!-- end overrides -->
+  <define name="SemanticTitle">
+    <element name="title">
+      <a:documentation>Footnotes on section headings are admitted (metanorma-model-iso#154).</a:documentation>
+      <ref name="RequiredId"/>
+      <zeroOrMore>
+        <choice>
+          <ref name="TextElement"/>
+          <ref name="fn"/>
+        </choice>
+      </zeroOrMore>
+    </element>
+    <zeroOrMore>
+      <element name="variant-title">
+        <ref name="RequiredId"/>
+        <ref name="TypedTitleString"/>
+      </element>
+    </zeroOrMore>
+  </define>
+  <define name="PreAttributes" combine="interleave">
+    <optional>
+      <attribute name="align"/>
+    </optional>
+  </define>
+  <define name="ReviewAttributes" combine="interleave">
+    <optional>
+      <attribute name="display"/>
+    </optional>
+  </define>
+  <define name="ListLayout">
+    <optional>
+      <attribute name="spacing"/>
+    </optional>
+    <optional>
+      <attribute name="indent"/>
+    </optional>
+  </define>
+  <define name="floating-section-title">
+    <element name="section-title">
+      <ref name="RequiredId"/>
+      <attribute name="depth">
+        <data type="int"/>
+      </attribute>
+      <zeroOrMore>
+        <ref name="TextElement"/>
+      </zeroOrMore>
+    </element>
+  </define>
   <define name="ImageBody">
     <optional>
       <element name="svg">
@@ -866,6 +1057,11 @@ and `default` for the fallback. The presence of an altsource tagged `default` is
   </define>
   <define name="AdmonitionAttributes" combine="interleave">
     <optional>
+      <attribute name="target">
+        <ref name="IdRefType"/>
+      </attribute>
+    </optional>
+    <optional>
       <attribute name="coverpage">
         <a:documentation>Display the admonition on the document cover page</a:documentation>
         <data type="boolean"/>
@@ -886,6 +1082,9 @@ and `default` for the fallback. The presence of an altsource tagged `default` is
       <a:documentation>Annotation by document editors, intended for all readers of the document and not just its authors</a:documentation>
       <value>box</value>
       <a:documentation>Box annotation, intended as standalone sidebar element which can be referenced from within the document</a:documentation>
+      <value>commentary</value>
+      <value>danger</value>
+      <value>safety precautions</value>
     </choice>
   </define>
   <define name="HyperlinkAttributes" combine="interleave">
@@ -902,6 +1101,12 @@ and `default` for the fallback. The presence of an altsource tagged `default` is
     </optional>
   </define>
   <define name="erefAttributes" combine="interleave">
+    <optional>
+      <attribute name="displayFormat"/>
+    </optional>
+    <optional>
+      <attribute name="relative"/>
+    </optional>
     <optional>
       <attribute name="case">
         <a:documentation>Casing of the autogenerated label of the cross-reference (typically the name of the class of element referenced):
@@ -925,12 +1130,26 @@ titlecase, or lowercase</a:documentation>
     </optional>
   </define>
   <define name="UlAttributes" combine="interleave">
+    <optional>
+      <attribute name="nobullet">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="bare">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
+    <ref name="ListLayout"/>
     <ref name="BlockAttributes"/>
     <optional>
       <ref name="DisplayDirective"/>
     </optional>
   </define>
   <define name="TableAttributes" combine="interleave">
+    <optional>
+      <attribute name="align"/>
+    </optional>
     <optional>
       <attribute name="plain">
         <a:documentation>Render as a plain attribute, with no shading or borders</a:documentation>
@@ -963,6 +1182,9 @@ titlecase, or lowercase</a:documentation>
     <ref name="BlockAttributesCore"/>
   </define>
   <define name="SourceAttributes" combine="interleave">
+    <optional>
+      <attribute name="markers"/>
+    </optional>
     <ref name="BlockAttributes"/>
     <optional>
       <attribute name="linenums">
@@ -976,6 +1198,14 @@ titlecase, or lowercase</a:documentation>
   </define>
   <define name="ParagraphAttributes" combine="interleave">
     <optional>
+      <attribute name="indent"/>
+    </optional>
+    <optional>
+      <attribute name="keep-with-previous">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
+    <optional>
       <attribute name="type">
         <a:documentation>Semantic classification of paragraph</a:documentation>
       </attribute>
@@ -986,6 +1216,9 @@ titlecase, or lowercase</a:documentation>
     <ref name="BlockAttributes"/>
   </define>
   <define name="NoteAttributes" combine="interleave">
+    <optional>
+      <attribute name="removeInRFC"/>
+    </optional>
     <optional>
       <attribute name="type">
         <a:documentation>Semantic classification of note</a:documentation>
@@ -1017,6 +1250,24 @@ titlecase, or lowercase</a:documentation>
     </attribute>
   </define>
   <define name="XrefAttributes" combine="interleave">
+    <optional>
+      <attribute name="format"/>
+    </optional>
+    <optional>
+      <attribute name="pagenumber">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="nosee">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="nopage">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="to">
         <a:documentation>If the cross-reference is to a range of text defined as a span between two identified elements,
@@ -1184,8 +1435,10 @@ within forms (metanorma-model-iso#145)</a:documentation>
       <ref name="span"/>
       <ref name="erefstack"/>
       <ref name="date_inline"/>
+      <ref name="review"/>
       <ref name="FormInput"/>
       <ref name="formlabel"/>
+      <ref name="EmbeddedInline"/>
     </choice>
   </define>
   <define name="PureTextElement" combine="choice">
@@ -1195,7 +1448,121 @@ within forms (metanorma-model-iso#145)</a:documentation>
     <choice>
       <ref name="erefstack"/>
       <ref name="concept"/>
+      <ref name="EmbeddedInline"/>
     </choice>
+  </define>
+  <define name="EmbeddedTitle">
+    <a:documentation>Optional rendering channels embedded alongside the authored semantic content.
+Standalone presentation documents have their own grammar and required channels.</a:documentation>
+    <element name="fmt-title">
+      <ref name="OptionalId"/>
+      <optional>
+        <attribute name="depth">
+          <data type="integer"/>
+        </attribute>
+      </optional>
+      <zeroOrMore>
+        <choice>
+          <ref name="TextElement"/>
+          <ref name="fn"/>
+        </choice>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="EmbeddedName">
+    <element name="fmt-name">
+      <ref name="OptionalId"/>
+      <zeroOrMore>
+        <ref name="TextElement"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="EmbeddedLabel">
+    <element name="fmt-xref-label">
+      <optional>
+        <attribute name="container">
+          <ref name="IdRefType"/>
+        </attribute>
+      </optional>
+      <zeroOrMore>
+        <ref name="TextElement"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="EmbeddedInline">
+    <choice>
+      <ref name="EmbeddedSemx"/>
+      <element name="tab">
+        <empty/>
+      </element>
+      <ref name="EmbeddedLabel"/>
+      <element name="fmt-xref">
+        <ref name="XrefAttributes"/>
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+      <element name="fmt-link">
+        <ref name="HyperlinkAttributes"/>
+        <optional>
+          <attribute name="attachment">
+            <data type="boolean"/>
+          </attribute>
+        </optional>
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+      <element name="fmt-eref">
+        <ref name="erefAttributes"/>
+        <ref name="CitationType"/>
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+      <element name="fmt-origin">
+        <ref name="erefAttributes"/>
+        <ref name="CitationType"/>
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+      <element name="fmt-fn-label">
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+      <element name="fmt-stem">
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+      <element name="fmt-date-inline">
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+      <element name="fmt-concept">
+        <zeroOrMore>
+          <ref name="TextElement"/>
+        </zeroOrMore>
+      </element>
+    </choice>
+  </define>
+  <define name="EmbeddedSemx">
+    <element name="semx">
+      <attribute name="element"/>
+      <attribute name="source">
+        <ref name="IdRefType"/>
+      </attribute>
+      <zeroOrMore>
+        <choice>
+          <ref name="TextElement"/>
+          <ref name="fn"/>
+          <ref name="BasicBlock"/>
+        </choice>
+      </zeroOrMore>
+    </element>
   </define>
   <define name="passthrough_inline">
     <a:documentation>Inline text not to be processed semantically, and left in the markup of a target rendering language (e.g. raw HTML)</a:documentation>
@@ -1670,6 +2037,18 @@ numbers</a:documentation>
       </choice>
     </element>
   </define>
+  <define name="RfcSectionAttributes">
+    <a:documentation>RFC XML section controls</a:documentation>
+    <optional>
+      <attribute name="numbered"/>
+    </optional>
+    <optional>
+      <attribute name="removeInRFC"/>
+    </optional>
+    <optional>
+      <attribute name="toc"/>
+    </optional>
+  </define>
   <define name="Root-Attributes">
     <a:documentation>Attributes on document root</a:documentation>
     <attribute name="version">
@@ -1679,16 +2058,18 @@ numbers</a:documentation>
       <a:documentation>Version number of the schema that this document is aligned to</a:documentation>
     </attribute>
     <attribute name="type">
-      <a:documentation>Type of standards document representation. "Semantic" is the core representation of content.
-"Presentation" manipulates and enhances the representation for rendering needs.</a:documentation>
-      <choice>
-        <value>semantic</value>
-        <value>presentation</value>
-      </choice>
+      <a:documentation>Representation selected by the entry point</a:documentation>
+      <ref name="DocumentRepresentation"/>
     </attribute>
     <attribute name="flavor">
       <a:documentation>Metanorma flavor, indicating SDO whose requirements the realisation aligns to</a:documentation>
     </attribute>
+  </define>
+  <define name="DocumentRepresentation">
+    <choice>
+      <value>semantic</value>
+      <value>presentation</value>
+    </choice>
   </define>
   <define name="standard-document">
     <a:documentation>Representation of a standardisation document</a:documentation>
@@ -1726,9 +2107,11 @@ numbers</a:documentation>
         <a:documentation>Prefatory sections</a:documentation>
       </ref>
     </optional>
-    <ref name="sections">
-      <a:documentation>Main body of document</a:documentation>
-    </ref>
+    <oneOrMore>
+      <ref name="sections">
+        <a:documentation>Main body of document</a:documentation>
+      </ref>
+    </oneOrMore>
     <zeroOrMore>
       <ref name="annex">
         <a:documentation>Annex sections</a:documentation>
@@ -1754,8 +2137,29 @@ numbers</a:documentation>
     <a:documentation>Elements added to metanorma-extension are open-ended, and constitute source data</a:documentation>
     <element name="metanorma-extension">
       <oneOrMore>
-        <ref name="AnyElement"/>
+        <choice>
+          <ref name="AnyElement"/>
+          <ref name="UnitsML"/>
+        </choice>
       </oneOrMore>
+    </element>
+  </define>
+  <define name="UnitsML">
+    <a:documentation>UnitsML carries attributes on its units, symbols and dimensions.</a:documentation>
+    <element>
+      <nsName ns="https://schema.unitsml.org/unitsml/1.0"/>
+      <zeroOrMore>
+        <attribute>
+          <anyName/>
+        </attribute>
+      </zeroOrMore>
+      <zeroOrMore>
+        <choice>
+          <text/>
+          <ref name="UnitsML"/>
+          <ref name="mathml"/>
+        </choice>
+      </zeroOrMore>
     </element>
   </define>
   <define name="annotation-container">
@@ -1775,8 +2179,40 @@ numbers</a:documentation>
           <ref name="introduction"/>
           <ref name="acknowledgements"/>
           <ref name="executivesummary"/>
+          <ref name="errata-clause"/>
         </choice>
       </oneOrMore>
+    </element>
+  </define>
+  <define name="errata-clause">
+    <element name="clause">
+      <ref name="Basic-Section-Attributes"/>
+      <optional>
+        <ref name="section-title"/>
+      </optional>
+      <zeroOrMore>
+        <ref name="BasicBlock"/>
+      </zeroOrMore>
+      <element name="errata">
+        <oneOrMore>
+          <element name="row">
+            <element name="date">
+              <ref name="ISO8601Date"/>
+            </element>
+            <element name="type">
+              <text/>
+            </element>
+            <element name="change">
+              <oneOrMore>
+                <ref name="TextElement"/>
+              </oneOrMore>
+            </element>
+            <element name="pages">
+              <text/>
+            </element>
+          </element>
+        </oneOrMore>
+      </element>
     </element>
   </define>
   <define name="colophon">
@@ -1916,6 +2352,7 @@ e.g. deferring to symbols defined in another standard</a:documentation>
   <define name="Content-Section">
     <a:documentation>Unnumbered clause with no semantic specialisation, used in preface of document</a:documentation>
     <ref name="Section-Attributes"/>
+    <ref name="RfcSectionAttributes"/>
     <optional>
       <attribute name="type">
         <a:documentation>Semantic class of clause</a:documentation>
@@ -1926,14 +2363,12 @@ e.g. deferring to symbols defined in another standard</a:documentation>
         <a:documentation>Title of section</a:documentation>
       </ref>
     </optional>
-    <group>
-      <zeroOrMore>
-        <ref name="BasicBlock"/>
-      </zeroOrMore>
-      <zeroOrMore>
-        <ref name="content-subsection"/>
-      </zeroOrMore>
-    </group>
+    <zeroOrMore>
+      <ref name="BasicBlock"/>
+    </zeroOrMore>
+    <zeroOrMore>
+      <ref name="content-subsection"/>
+    </zeroOrMore>
   </define>
   <define name="clause">
     <element name="clause">
@@ -1941,9 +2376,21 @@ e.g. deferring to symbols defined in another standard</a:documentation>
     </element>
   </define>
   <define name="Clause-Section">
-    <a:documentation>Strictly hierarchical clause: all textual content belongs in a strict clause hierarchy. such that no blocks of text
-are siblings to subclauses (hanging paragraphs)</a:documentation>
+    <a:documentation>Clause with optional subclauses</a:documentation>
     <ref name="Section-Attributes"/>
+    <ref name="RfcSectionAttributes"/>
+    <optional>
+      <attribute name="change">
+        <choice>
+          <value>add</value>
+          <value>delete</value>
+          <value>modify</value>
+        </choice>
+      </attribute>
+    </optional>
+    <optional>
+      <attribute name="locality"/>
+    </optional>
     <optional>
       <attribute name="type">
         <a:documentation>Semantic class of the clause, e.g. "scope"</a:documentation>
@@ -1954,30 +2401,22 @@ are siblings to subclauses (hanging paragraphs)</a:documentation>
         <a:documentation>Title of section</a:documentation>
       </ref>
     </optional>
-    <choice>
+    <zeroOrMore>
       <choice>
-        <oneOrMore>
-          <choice>
-            <a:documentation>Block content, mutually exclusive  with subclauses</a:documentation>
-            <ref name="BasicBlock"/>
-            <ref name="floating-title"/>
-          </choice>
-        </oneOrMore>
-        <ref name="amend">
-          <a:documentation>Specification of machine-readable change outlined in this section,
-used in document amendments</a:documentation>
-        </ref>
+        <a:documentation>Some flavours allow hanging paragraphs before the first subclause.</a:documentation>
+        <ref name="BasicBlock"/>
+        <ref name="floating-title"/>
+        <ref name="amend"/>
       </choice>
-      <oneOrMore>
-        <choice>
-          <a:documentation>Subclauses, can include terms and definitions</a:documentation>
-          <ref name="clause-subsection"/>
-          <ref name="terms"/>
-          <ref name="definitions"/>
-          <ref name="floating-title"/>
-        </choice>
-      </oneOrMore>
-    </choice>
+    </zeroOrMore>
+    <zeroOrMore>
+      <choice>
+        <ref name="clause-subsection"/>
+        <ref name="terms"/>
+        <ref name="definitions"/>
+        <ref name="floating-title"/>
+      </choice>
+    </zeroOrMore>
   </define>
   <define name="Annex-Section">
     <a:documentation>Clause constituting an annex or appendix</a:documentation>
@@ -1986,6 +2425,12 @@ used in document amendments</a:documentation>
   </define>
   <define name="Annex-Section-Attributes">
     <ref name="Basic-Section-Attributes"/>
+    <ref name="RfcSectionAttributes"/>
+    <optional>
+      <attribute name="unnumbered">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="inline-header">
         <a:documentation>Render the section number and title (if present) inline with the first paragraph of the section</a:documentation>
@@ -2016,6 +2461,7 @@ used in document amendments</a:documentation>
         <choice>
           <a:documentation>Subclauses of the annex: these can include terms, definitions, and references</a:documentation>
           <ref name="annex-subsection"/>
+          <ref name="clause-subsection"/>
           <ref name="terms"/>
           <ref name="definitions"/>
           <ref name="references"/>
@@ -2036,6 +2482,11 @@ used in document amendments</a:documentation>
   </define>
   <define name="annex">
     <element name="annex">
+      <optional>
+        <attribute name="commentary">
+          <data type="boolean"/>
+        </attribute>
+      </optional>
       <ref name="Annex-Section"/>
       <zeroOrMore>
         <ref name="annex-appendix"/>
@@ -2089,25 +2540,54 @@ used in document amendments</a:documentation>
     <a:documentation>Terminology entry with its definition</a:documentation>
     <element name="term">
       <ref name="TermAttributes"/>
+      <optional>
+        <ref name="tname"/>
+      </optional>
       <oneOrMore>
         <ref name="preferred">
           <a:documentation>One or more names under which the term being defined is canonically known</a:documentation>
         </ref>
       </oneOrMore>
+      <optional>
+        <element name="fmt-preferred">
+          <zeroOrMore>
+            <ref name="TextElement"/>
+          </zeroOrMore>
+        </element>
+      </optional>
       <zeroOrMore>
         <ref name="admitted">
           <a:documentation>Zero or more names which are acceptable synonyms for the term being defined</a:documentation>
         </ref>
       </zeroOrMore>
+      <optional>
+        <element name="fmt-admitted">
+          <zeroOrMore>
+            <ref name="TextElement"/>
+          </zeroOrMore>
+        </element>
+      </optional>
       <zeroOrMore>
         <ref name="deprecates">
           <a:documentation>Zero or more names which are deprecated synonyms for the term being defined</a:documentation>
         </ref>
       </zeroOrMore>
+      <optional>
+        <element name="fmt-deprecates">
+          <zeroOrMore>
+            <ref name="TextElement"/>
+          </zeroOrMore>
+        </element>
+      </optional>
       <zeroOrMore>
         <ref name="related">
           <a:documentation>Zero or more names which are related to the term being defined.</a:documentation>
         </ref>
+      </zeroOrMore>
+      <zeroOrMore>
+        <element name="fmt-related">
+          <ref name="EmbeddedSemx"/>
+        </element>
       </zeroOrMore>
       <optional>
         <ref name="termdomain">
@@ -2125,6 +2605,17 @@ used in document amendments</a:documentation>
           <a:documentation>The definition of the term applied in the current document</a:documentation>
         </ref>
       </oneOrMore>
+      <optional>
+        <element name="fmt-definition">
+          <ref name="OptionalId"/>
+          <zeroOrMore>
+            <choice>
+              <ref name="TextElement"/>
+              <ref name="BasicBlock"/>
+            </choice>
+          </zeroOrMore>
+        </element>
+      </optional>
       <zeroOrMore>
         <ref name="termnote">
           <a:documentation>Zero or more notes about the term</a:documentation>
@@ -2138,21 +2629,66 @@ used in document amendments</a:documentation>
       <ref name="TermSources">
         <a:documentation>Bibliographic references for the managed term</a:documentation>
       </ref>
+      <zeroOrMore>
+        <element name="fmt-termsource">
+          <optional>
+            <attribute name="status">
+              <ref name="SourceStatusType"/>
+            </attribute>
+          </optional>
+          <optional>
+            <attribute name="type">
+              <ref name="SourceTypeType"/>
+            </attribute>
+          </optional>
+          <zeroOrMore>
+            <ref name="TextElement"/>
+          </zeroOrMore>
+        </element>
+      </zeroOrMore>
+      <zeroOrMore>
+        <ref name="term"/>
+      </zeroOrMore>
     </element>
   </define>
   <define name="TermAttributes">
-    <ref name="RequiredId"/>
+    <ref name="OptionalId"/>
     <ref name="LocalizedStringAttributes"/>
     <ref name="BlockAttributes"/>
   </define>
+  <define name="BilingualDesignation">
+    <attribute name="language">
+      <choice>
+        <value>zh</value>
+        <value>en</value>
+      </choice>
+    </attribute>
+    <optional>
+      <attribute name="script">
+        <choice>
+          <value>Hans</value>
+          <value>Latn</value>
+        </choice>
+      </attribute>
+    </optional>
+    <oneOrMore>
+      <ref name="TextElement"/>
+    </oneOrMore>
+  </define>
   <define name="preferred">
     <element name="preferred">
-      <ref name="Designation"/>
+      <choice>
+        <ref name="Designation"/>
+        <ref name="BilingualDesignation"/>
+      </choice>
     </element>
   </define>
   <define name="admitted">
     <element name="admitted">
-      <ref name="Designation"/>
+      <choice>
+        <ref name="Designation"/>
+        <ref name="BilingualDesignation"/>
+      </choice>
     </element>
   </define>
   <define name="related">
@@ -2216,7 +2752,10 @@ never authored; its presence marks the document as not ready for publication</a:
   </define>
   <define name="deprecates">
     <element name="deprecates">
-      <ref name="Designation"/>
+      <choice>
+        <ref name="Designation"/>
+        <ref name="BilingualDesignation"/>
+      </choice>
     </element>
   </define>
   <define name="Designation">
@@ -3031,8 +3570,73 @@ Normative References contents contain normative references, but as a clause in t
     <zeroOrMore>
       <ref name="source"/>
     </zeroOrMore>
+    <zeroOrMore>
+      <element name="fmt-source">
+        <attribute name="status">
+          <ref name="SourceStatusType"/>
+        </attribute>
+        <optional>
+          <attribute name="type">
+            <ref name="SourceTypeType"/>
+          </attribute>
+        </optional>
+        <ref name="EmbeddedSemx"/>
+      </element>
+    </zeroOrMore>
   </define>
   <start>
-    <ref name="standard-document"/>
+    <choice>
+      <ref name="standard-document"/>
+      <element name="gb-standard">
+        <ref name="LegacyDocument"/>
+      </element>
+      <element name="m3d-standard">
+        <ref name="LegacyDocument"/>
+      </element>
+      <element name="un-standard">
+        <ref name="Root-Attributes"/>
+        <ref name="bibdata"/>
+        <optional>
+          <ref name="misccontainer"/>
+        </optional>
+        <optional>
+          <ref name="boilerplate"/>
+        </optional>
+        <ref name="preface"/>
+        <oneOrMore>
+          <ref name="sections"/>
+        </oneOrMore>
+        <zeroOrMore>
+          <ref name="annex"/>
+        </zeroOrMore>
+        <zeroOrMore>
+          <ref name="indexsect"/>
+        </zeroOrMore>
+      </element>
+    </choice>
   </start>
+  <define name="LegacyDocument">
+    <ref name="Root-Attributes"/>
+    <ref name="bibdata"/>
+    <zeroOrMore>
+      <ref name="termdocsource"/>
+    </zeroOrMore>
+    <optional>
+      <ref name="misccontainer"/>
+    </optional>
+    <optional>
+      <ref name="boilerplate"/>
+    </optional>
+    <ref name="preface"/>
+    <oneOrMore>
+      <ref name="sections"/>
+    </oneOrMore>
+    <zeroOrMore>
+      <ref name="annex"/>
+    </zeroOrMore>
+    <ref name="bibliography"/>
+    <zeroOrMore>
+      <ref name="indexsect"/>
+    </zeroOrMore>
+  </define>
 </grammar>

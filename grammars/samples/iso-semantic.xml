@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="iso">
+  <bibdata>
+    <title>Rice</title>
+    <docidentifier>ISO 17301-1</docidentifier>
+    <version><revision-date>2016-05-01</revision-date></version>
+    <ext>
+      <doctype>international-standard</doctype>
+      <flavor>iso</flavor>
+      <structuredidentifier>
+        <project-number part="1">ISO 17301</project-number>
+      </structuredidentifier>
+      <stagename abbreviation="IS">International Standard</stagename>
+      <price-code>A</price-code>
+    </ext>
+  </bibdata>
+  <metanorma-extension>
+    <UnitsML xmlns="https://schema.unitsml.org/unitsml/1.0">
+      <UnitSet><Unit id="U_mm" dimensionURL="#NISTd1">
+        <UnitName lang="en">mm</UnitName>
+        <UnitSymbol type="MathMl">
+          <math xmlns="http://www.w3.org/1998/Math/MathML"><mi mathvariant="normal">mm</mi></math>
+        </UnitSymbol>
+      </Unit></UnitSet>
+    </UnitsML>
+  </metanorma-extension>
+  <sections><clause id="scope"><p id="p1">Scope</p></clause></sections>
+  <bibliography>
+    <references id="refs" normative="false">
+      <bibitem id="ref">
+        <title>Reference</title>
+        <docidentifier>ISO 1</docidentifier>
+        <date type="published"><on>–</on></date>
+        <note format="text/plain" type="Unpublished-Status">Under preparation.</note>
+        <place>Geneva</place>
+      </bibitem>
+    </references>
+  </bibliography>
+</metanorma>

@@ -1,12 +1,44 @@
 require "jing"
+require "tmpdir"
 
-sample = "samples/floating-title.xml"
-errors = Jing.new("standoc-compile.rng", encoding: "UTF-8").validate(sample)
-unless errors.empty?
+def validate_sample(schema, sample)
+  errors = Jing.new(schema, encoding: "UTF-8").validate(sample)
+  return if errors.empty?
+
   errors.each do |error|
     warn "#{error[:source]}:#{error[:line]}:#{error[:column]}: #{error[:message]}"
   end
-  abort "standoc-compile.rng failed to validate #{sample}"
+  abort "#{schema} failed to validate #{sample}"
+end
+
+semantic = "standoc-compile.rng"
+%w[floating-title embedded iso-semantic ietf-semantic jis-semantic].each do |name|
+  validate_sample(semantic, "samples/#{name}.xml")
+end
+
+# Validate from an isolated directory so a missing sibling cannot be
+# resolved accidentally from the build tree.
+Dir.mktmpdir do |dir|
+  system("sh", "copy.sh", dir, exception: true)
+  schema = File.join(dir, semantic)
+  sample = File.join(dir, "sample.xml")
+  document = File.read("samples/embedded.xml").sub(
+    "<metanorma ", '<metanorma xmlns="https://www.metanorma.org/ns/standoc" '
+  )
+  File.write(sample, document)
+  validate_sample(schema, sample)
+
+  invalid = {
+    "missing sections" => document.sub(/<sections>.*<\/sections>/m, ""),
+    "standalone presentation" => document.sub('type="semantic"', 'type="presentation"'),
+    "unknown rendering channel" => document.gsub("fmt-title", "fmt-unknown"),
+    "invalid annex flag" => document.sub("</metanorma>", '<annex commentary="maybe"/></metanorma>')
+  }
+  invalid.each do |description, xml|
+    File.write(sample, xml)
+    errors = Jing.new(schema, encoding: "UTF-8").validate(sample)
+    abort "Accepted #{description}" if errors.empty?
+  end
 end
 
 def check_interleaving_in_include(filename)

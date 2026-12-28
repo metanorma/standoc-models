@@ -1,4 +1,1 @@
-include "relaton-cc.rnc" {}
-include "standoc.rnc" {
-
-}
+include "standoc-compile.rnc" { }

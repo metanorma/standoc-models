@@ -1,14 +1,1 @@
-include "relaton-iho.rnc" {}
-include "standoc.rnc" {
-
-annex =
-  element annex {
-    Annex-Section-Attributes,
-    section-title?,
-    ( ( BasicBlock* ),
-      (annex-subsection | terms | definitions | references)* ),
-      annex-appendix*
-}
-
-}
-
+include "standoc-compile.rnc" { }
