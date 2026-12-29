@@ -1,3 +1,5 @@
+namespace unitsml = "https://schema.unitsml.org/unitsml/1.0"
+
 grammar {
 
 # ALERT: cannot have root comments, because of https://github.com/metanorma/metanorma/issues/437
@@ -14,7 +16,7 @@ grammar {
 # be omitted; freely positioned alternatives may be replaced
 # with strict ordering
 #
-# DO NOT introduce a namespace here. We do not want a distinct namespace
+# DO NOT introduce a default namespace here. We do not want a distinct namespace
 # for these elements, and a distinct namespace for any grammar inheriting
 # these elements; we just want one namespace for any child grammars
 # of this.
@@ -102,24 +104,35 @@ annotation =
     paragraph+
 }
 
+index = element index {
+  attribute to { IdRefType }?,
+  attribute primary { xsd:boolean }?,
+  index-primary, index-secondary?, index-tertiary?
+}
+
+quote-source = element source {
+  erefType |
+  (
+    attribute normative { xsd:boolean }?,
+    attribute citeas { text }?,
+    attribute type { ReferenceFormat },
+    attribute alt { text }?,
+    attribute displayFormat { text }?,
+    attribute relative { text }?,
+    attribute bibitemid { IdRefType }?,
+    attribute uri { xsd:anyURI }?,
+    locality*, date?, text
+  )
+}
+
 ## Title(s) of a clause
 section-title =
-  ## Title proper for a clause. Footnotes on section headings are admitted
-  ## (metanorma-model-iso#154)
-  element title {
-    RequiredId,
-    ( TextElement | fn )*
-  },
-  ## Alternate title for a clause
-  element variant-title {
-    RequiredId,
-    TypedTitleString
-  }*
+  ((SemanticTitle, EmbeddedTitle?) | EmbeddedTitle),
+  EmbeddedLabel*
 
-tname = element name {
-  RequiredId,
-  NestedTextElement+
- }
+tname =
+  ((element name { RequiredId, NestedTextElement+ }, EmbeddedName?) | EmbeddedName),
+  EmbeddedLabel*
 
 UlBody =
     ## Caption of list
@@ -130,7 +143,8 @@ UlBody =
     note*,
     ## Bibliographic source for the information in the list.
     ## Sources are currently only rendered in metanorma-plateau
-    BlockSource
+    BlockSource,
+    element fmt-ul { BasicBlock+ }?
 
 OlBody =
     ## Caption of list
@@ -141,10 +155,13 @@ OlBody =
     note*,
     ## Bibliographic source for the information in the list.
     ## Sources are currently only rendered in metanorma-plateau
-    BlockSource
+    BlockSource,
+    element fmt-ol { BasicBlock+ }?
 
-## NOTE: `start` attribute is not included by default, because of problems it raises with DOC output
 OlAttributes =
+    attribute group { text }?,
+    attribute start { text }?,
+    ListLayout,
     BlockAttributes,
     ## Type of numbering to be applied to the list items: one of the five named
     ## numbering styles, or a renderer-native numbering format string passed
@@ -155,6 +172,8 @@ OlAttributes =
     DisplayDirective?
 
 DlAttributes =
+    attribute newline { text }?,
+    ListLayout,
     BlockAttributes
 
 DlBody =
@@ -211,6 +230,7 @@ TableBody =
     dl?,
     ## Notes specific to this block
     table-note*,
+    example*,
     ## A source for the table
     BlockSource
 
@@ -225,9 +245,11 @@ SourceBody =
     ## Notes whose scope is the current block
     note*,
     ## A source for the block
-    BlockSource
+    BlockSource,
+    element fmt-sourcecode { OptionalId, (text | callout | span | table | dl)* }?
 
 FigureBody =
+     source*,
      ## The caption of the block
      tname?,
      ## Content of the figure
@@ -237,7 +259,7 @@ FigureBody =
       ## figures can contain ASCII art
       pre |
       ## figures can contain discursive art
-      paragraph-with-footnote+ |
+      paragraph-with-footnote+ | TextElement+ |
       ## subfigures, nested directly within a figure
       figure* |
        ## Table is understood in this context to be a tabular arrangement of subfigures
@@ -245,12 +267,11 @@ FigureBody =
      ),
      ## Footnotes specific to the figure
      fn*,
-     ## An key defining any symbols used in the figure
-     key?,
-     ## Notes whose scope is the current block
-     note*,
+     ## A definition list may follow the notes in M3AAWG documents.
+     ((key?, note*) | (note*, dl)),
      ## A source for the block
-     BlockSource
+     BlockSource,
+     element fmt-figure { OptionalId, BasicBlock+ }?
 
 FigureNoIdBody =
      ## A URI or other reference intended to link to an externally hosted image (or equivalent)
@@ -307,7 +328,8 @@ sourcecodebody = element body {
 
 sections =
   element sections {
-    ( clause | terms | term-clause | definitions | floating-title )+
+    (note | admonition)*,
+    (clause | terms | term-clause | definitions | floating-title | floating-section-title)+
 }
 
 ## Bibliography clause. It is used to collate references within the document, where
@@ -327,6 +349,7 @@ references =
 
 ## Content of note
 NoteBody =
+    tname?,
     (paragraph-with-footnote | ul | ol | dl | formula | quote | sourcecode)+
 
 ## Group of blocks within text, which is a leaf node in the hierarchical organisation of text (does not contain any sections of its own)
@@ -339,8 +362,8 @@ Basic-Section =
     (BasicBlock+)
 
 LiBody =
+    EmbeddedName?,
     BasicBlock+
-    # exclude figures?
 
 dd =
   element dd {
@@ -400,6 +423,13 @@ FnAttributes =
     ## The number of the footnote, used to identify it visually
     attribute reference { text }
 
+## Keep the authored notation and its optional formatted counterpart together.
+stem = element stem {
+    StemAttributes,
+    text?, mathml?, asciimath?, latexmath?,
+    EmbeddedStem?
+}
+
 FormulaBody =
     ## The content of the formula, as a mathematical expression
     stem,
@@ -433,6 +463,7 @@ image = element image {
   }
 
 ImageAttributes =
+    attribute align { text }?,
     ## If the image contains altsource, the media attributes are given on each of the altsource elements instead of the root node
     MediaAttributes?,
     MediaAccessibilityAttributes,
@@ -444,6 +475,24 @@ ImageAttributes =
 }
 
 # end overrides
+
+SemanticTitle =
+  ## Footnotes on section headings are admitted (metanorma-model-iso#154).
+  element title { RequiredId, (TextElement | fn)* },
+  element variant-title { RequiredId, TypedTitleString }*
+
+PreAttributes &= attribute align { text }?
+ReviewAttributes &= attribute display { text }?
+
+ListLayout =
+    attribute spacing { text }?,
+    attribute indent { text }?
+
+floating-section-title = element section-title {
+  RequiredId,
+  attribute depth { xsd:int },
+  TextElement*
+}
 
 ImageBody =
     ## image can contain SVG XML, which is used to access its identifiers within the Metanorma XML
@@ -472,6 +521,7 @@ NumberingAttributes &=
     attribute number { text }?
 
 AdmonitionAttributes &=
+    attribute target { IdRefType }?,
     ## Display the admonition on the document cover page
     attribute coverpage { xsd:boolean }?,
     ## Do not insert text labelling the type of admonition in rendering
@@ -483,7 +533,7 @@ AdmonitionType |=
   ## Annotation by document editors, intended for all readers of the document and not just its authors
   "editorial" |
   ## Box annotation, intended as standalone sidebar element which can be referenced from within the document
-  "box"
+  "box" | "commentary" | "danger" | "safety precautions"
 
 HyperlinkAttributes &=
     ## Update link file suffix to match rendered file output (HTML > HTML, PDF > PDF)
@@ -492,6 +542,8 @@ HyperlinkAttributes &=
     attribute style { text }?
 
 erefAttributes &=
+    attribute displayFormat { text }?,
+    attribute relative { text }?,
     ## Casing of the autogenerated label of the cross-reference (typically the name of the class of element referenced):
     ## titlecase, or lowercase
     attribute case { "capital" | "lowercase" }?,
@@ -501,10 +553,14 @@ erefAttributes &=
     attribute style { text }?
 
 UlAttributes &=
+    attribute nobullet { xsd:boolean }?,
+    attribute bare { xsd:boolean }?,
+    ListLayout,
     BlockAttributes,
     DisplayDirective?
 
 TableAttributes &=
+    attribute align { text }?,
     ## Render as a plain attribute, with no shading or borders
     attribute plain { xsd:boolean }?,
     ## Width of the table block in rendering
@@ -521,6 +577,7 @@ FigureAttributes &=
     BlockAttributesCore
 
 SourceAttributes &=
+    attribute markers { text }?,
     BlockAttributes,
     ## Render the sourcecode block with line numbering. Default value is false
     attribute linenums { xsd:boolean }?
@@ -529,6 +586,8 @@ FormulaAttributes &=
     BlockAttributes
 
 ParagraphAttributes &=
+    attribute indent { text }?,
+    attribute keep-with-previous { xsd:boolean }?,
     ## Semantic classification of paragraph
     attribute type { text }?,
     BlockAttributes
@@ -537,6 +596,7 @@ QuoteAttributes &=
     BlockAttributes
 
 NoteAttributes &=
+    attribute removeInRFC { text }?,
     ## Semantic classification of note
     attribute type { text }?,
     ## Display the note on the document cover page
@@ -552,6 +612,10 @@ StemAttributes &=
     attribute block { xsd:boolean }
 
 XrefAttributes &=
+     attribute format { text }?,
+     attribute pagenumber { xsd:boolean }?,
+     attribute nosee { xsd:boolean }?,
+     attribute nopage { xsd:boolean }?,
      ## If the cross-reference is to a range of text defined as a span between two identified elements,
      ## provide the identifier of the end element of the span
      attribute to { xsd:string { pattern = "\i\c*|\c+#\c+" }}?,
@@ -638,12 +702,50 @@ BibItemType |=
 ## Form input elements are admitted as inline content generally, mirroring
 ## HTML phrasing content: inputs sit inside paragraphs and table cells
 ## within forms (metanorma-model-iso#145)
-TextElement |= concept | add | del | span | erefstack | date_inline |
-  FormInput | formlabel
+TextElement |= concept | add | del | span | erefstack | date_inline | review |
+  FormInput | formlabel | EmbeddedInline
 
 PureTextElement |= passthrough_inline
 
-NestedTextElement |= erefstack | concept
+NestedTextElement |= erefstack | concept | EmbeddedInline
+
+## Optional rendering channels embedded alongside the authored semantic content.
+## Standalone presentation documents have their own grammar and required channels.
+EmbeddedTitle = element fmt-title {
+  OptionalId,
+  attribute depth { xsd:integer }?,
+  (TextElement | fn)*
+}
+
+EmbeddedName = element fmt-name { OptionalId, TextElement* }
+EmbeddedLabel = element fmt-xref-label {
+  attribute container { IdRefType }?,
+  TextElement*
+}
+
+EmbeddedInline =
+  EmbeddedSemx | element tab { empty } | EmbeddedLabel |
+  element fmt-xref { XrefAttributes, TextElement* } |
+  element fmt-link { HyperlinkAttributes, attribute attachment { xsd:boolean }?, TextElement* } |
+  element fmt-eref { erefAttributes, CitationType, TextElement* } |
+  element fmt-origin { erefAttributes, CitationType, TextElement* } |
+  element fmt-fn-label { TextElement* } |
+  EmbeddedStem | EmbeddedDate | EmbeddedConcept
+
+EmbeddedStem = element fmt-stem { TextElement* }
+EmbeddedDate = element fmt-date-inline { TextElement* }
+EmbeddedConcept = element fmt-concept { TextElement* }
+
+EmbeddedSemx = element semx {
+  attribute source { IdRefType },
+  (
+    (attribute element { text }, EmbeddedContent*) |
+    ## Rendered sources copy the citation alongside the formatted change text.
+    (attribute element { "source" | "termsource" }, (origin | EmbeddedContent)*)
+  )
+}
+
+EmbeddedContent = TextElement | fn | BasicBlock
 
 ## Inline text not to be processed semantically, and left in the markup of a target rendering language (e.g. raw HTML)
 passthrough_inline = element passthrough {
@@ -679,7 +781,8 @@ date_inline = element date {
   ## Date to be rendered, in ISO 8601 format
   attribute value { xsd:dateTime },
   ## Format to be used to render date, as a strftime formatting string
-  attribute format { text }?
+  attribute format { text }?,
+  EmbeddedDate?
 }
 
 ## Formally defined concept used in a standardisation document, aligned to a definition.
@@ -712,7 +815,8 @@ concept = element concept {
      ## that could not be resolved. Only ever emitted by Metanorma itself, never authored;
      ## its presence marks the document as not ready for publication
      errormsg
-  )
+  ),
+  EmbeddedConcept?
 }
 
 ## Error message inserted by the Metanorma generator, replacing markup it could not process
@@ -876,17 +980,24 @@ reference-clause =
     )
 }
 
+## RFC XML section controls
+RfcSectionAttributes =
+    attribute numbered { text }?,
+    attribute removeInRFC { text }?,
+    attribute toc { text }?
+
 ## Attributes on document root
 Root-Attributes =
   ## Version number of the gem used to generate this document
   attribute version { text },
   ## Version number of the schema that this document is aligned to
   attribute schema-version { text },
-  ## Type of standards document representation. "Semantic" is the core representation of content.
-  ## "Presentation" manipulates and enhances the representation for rendering needs.
-  attribute type { "semantic" | "presentation" },
+  ## Representation selected by the entry point
+  attribute type { DocumentRepresentation },
   ## Metanorma flavor, indicating SDO whose requirements the realisation aligns to
   attribute flavor { text }
+
+DocumentRepresentation = "semantic" | "presentation"
 
 ## Representation of a standardisation document
 standard-document =
@@ -909,7 +1020,7 @@ DocumentBody =
   ## Prefatory sections
   preface?,
   ## Main body of document
-  sections,
+  sections+,
   ## Annex sections
   annex*,
   ## Bibliographic sections
@@ -920,12 +1031,33 @@ DocumentBody =
   colophon?
 
 ## Elements added to metanorma-extension are open-ended, and constitute source data
-misccontainer = element metanorma-extension { AnyElement+ }
+misccontainer = element metanorma-extension { (AnyElement | UnitsML)+ }
+
+## UnitsML carries attributes on its units, symbols and dimensions.
+UnitsML = element unitsml:* {
+  attribute * { text }*,
+  (text | UnitsML | mathml)*
+}
 
 annotation-container = element annotation-container { review+ }
 
 preface =
-  element preface { ( content | abstract | foreword | introduction | acknowledgements | executivesummary )+ }
+  element preface { ( content | clause | abstract | foreword | introduction | acknowledgements |
+                      executivesummary | errata-clause )* }
+
+errata-clause = element clause {
+  Basic-Section-Attributes,
+  section-title?,
+  BasicBlock*,
+  element errata {
+    element row {
+      element date { ISO8601Date },
+      element type { text },
+      element change { TextElement+ },
+      element pages { text }
+    }+
+  }
+}
 
 colophon =
   element colophon { content+ }
@@ -1008,35 +1140,29 @@ content-subsection =
 ## Unnumbered clause with no semantic specialisation, used in preface of document
 Content-Section =
     Section-Attributes,
+    RfcSectionAttributes,
     ## Semantic class of clause
     attribute type { text }?,
     ## Title of section
     section-title?,
-    ( (BasicBlock*),
-      content-subsection* )
+    BasicBlock*, content-subsection*
 
 clause =
   element clause { Clause-Section }
 
-## Strictly hierarchical clause: all textual content belongs in a strict clause hierarchy. such that no blocks of text
-## are siblings to subclauses (hanging paragraphs)
+## Clause with optional subclauses
 Clause-Section =
     Section-Attributes,
+    RfcSectionAttributes,
+    attribute change { "add" | "delete" | "modify" }?,
+    attribute locality { text }?,
     ## Semantic class of the clause, e.g. "scope"
     attribute type { text }?,
     ## Title of section
     section-title?,
-    (
-      (
-        ## Block content, mutually exclusive  with subclauses
-        (BasicBlock | floating-title)+ |
-        ## Specification of machine-readable change outlined in this section,
-        ## used in document amendments
-        amend
-      ) |
-        ## Subclauses, can include terms and definitions
-      (clause-subsection | terms | definitions | floating-title )+
-    )
+    ## Some flavours allow hanging paragraphs before the first subclause.
+    (BasicBlock | floating-title | amend)*,
+    (clause-subsection | terms | definitions | floating-title)*
 
 ## Clause constituting an annex or appendix
 Annex-Section =
@@ -1045,6 +1171,8 @@ Annex-Section =
 
 Annex-Section-Attributes =
     Basic-Section-Attributes,
+    RfcSectionAttributes,
+    attribute unnumbered { xsd:boolean }?,
     ## Render the section number and title (if present) inline with the first paragraph of the section
     attribute inline-header { xsd:boolean }?,
     ## Semantic class of clause
@@ -1057,7 +1185,7 @@ Annex-Section-Body =
       ## Hanging paragraphs: Annexes permit top-level blocks that are not part of a subsection
       ( (BasicBlock | floating-title)* ),
       ## Subclauses of the annex: these can include terms, definitions, and references
-       (annex-subsection | terms | definitions | references | floating-title )*
+       (annex-subsection | clause-subsection | terms | definitions | references | floating-title )*
     )
 
 clause-subsection =
@@ -1068,8 +1196,9 @@ annex-subsection =
 
 annex =
   element annex {
-        Annex-Section,
-        annex-appendix*
+    attribute commentary { xsd:boolean }?,
+    Annex-Section,
+    annex-appendix*
   }
 
 ## Appendix, distinct subclause type for annexes (annex to annex, rather than subclause to annex)
@@ -1093,14 +1222,15 @@ terms =
 term =
   element term {
     TermAttributes,
+    tname?,
     ## One or more names under which the term being defined is canonically known
-    preferred+,
+    preferred+, element fmt-preferred { TextElement* }?,
     ## Zero or more names which are acceptable synonyms for the term being defined
-    admitted*,
+    admitted*, element fmt-admitted { TextElement* }?,
     ## Zero or more names which are deprecated synonyms for the term being defined
-    deprecates*,
+    deprecates*, element fmt-deprecates { TextElement* }?,
     ## Zero or more names which are related to the term being defined.
-    related*,
+    related*, element fmt-related { EmbeddedSemx }*,
     ## An optional semantic domain for the term being defined,
     ##  in case the term is ambiguous between several semantic domains
     termdomain?,
@@ -1108,24 +1238,36 @@ term =
     termsubject?,
     ## The definition of the term applied in the current document
     termdefinition+,
+    element fmt-definition { OptionalId, (TextElement | BasicBlock)* }?,
     ## Zero or more notes about the term
     termnote*,
     ## Zero or more examples of how the term is to be used
     termexample*,
     ## Bibliographic references for the managed term
-    TermSources
+    TermSources,
+    element fmt-termsource {
+      attribute status { SourceStatusType }?,
+      attribute type { SourceTypeType }?,
+      TextElement*
+    }*,
+    term*
   }
 
 TermAttributes =
-    RequiredId,
+    OptionalId,
     LocalizedStringAttributes,
     BlockAttributes
 
+BilingualDesignation =
+  attribute language { "zh" | "en" },
+  attribute script { "Hans" | "Latn" }?,
+  TextElement+
+
 preferred =
-  element preferred { Designation }
+  element preferred { Designation | BilingualDesignation }
 
 admitted =
-  element admitted { Designation }
+  element admitted { Designation | BilingualDesignation }
 
 ## Term related to the current term
 related =
@@ -1176,7 +1318,7 @@ RelatedTermType =
   "seealso"
 
 deprecates =
-  element deprecates { Designation }
+  element deprecates { Designation | BilingualDesignation }
 
 ## A name under which a managed term is known
 Designation =
@@ -1520,8 +1662,7 @@ ul_li =
     UlLiBody
 }
 
-UlLiBody =
-    BasicBlock+
+UlLiBody = LiBody
 
 UlLiAttributes =
     ## Include a checkbox for the list item
@@ -1632,7 +1773,20 @@ ReferencesAttributes =
 TermSources =
     termsource*
 
-BlockSource = source*
+BlockSource =
+  source*,
+  element fmt-source {
+    attribute status { SourceStatusType },
+    attribute type { SourceTypeType }?,
+    EmbeddedSemx
+  }*
 
-start = standard-document
+start = standard-document | element gb-standard { LegacyDocument } |
+        element m3d-standard { LegacyDocument } |
+        element un-standard { Root-Attributes, bibdata, misccontainer?, boilerplate?,
+                              preface, sections+, annex*, indexsect* }
+
+LegacyDocument =
+  Root-Attributes, bibdata, termdocsource*, misccontainer?, boilerplate?,
+  preface, sections+, annex*, bibliography, indexsect*
 }

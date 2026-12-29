@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<un-standard version="1" schema-version="1" type="semantic" flavor="un">
+  <bibdata>
+    <title>Report without front matter</title>
+    <docidentifier>UN 1</docidentifier>
+  </bibdata>
+  <preface/>
+  <sections><clause id="scope"><p id="body">Scope</p></clause></sections>
+</un-standard>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="jis">
+  <bibdata>
+    <title>Commentary</title>
+    <docidentifier>JIS 1</docidentifier>
+    <ext>
+      <doctype>japanese-industrial-standard</doctype>
+      <flavor>jis</flavor>
+      <structuredidentifier><project-number>1</project-number></structuredidentifier>
+      <stagename>Published</stagename>
+    </ext>
+  </bibdata>
+  <sections>
+    <clause id="scope"><p id="main">Main text</p></clause>
+  </sections>
+  <annex id="comment" commentary="true">
+    <title id="comment-title">Commentary</title>
+    <admonition id="advice" type="commentary" target="scope">
+      <p id="advice-text">Explanation</p>
+    </admonition>
+  </annex>
+</metanorma>

@@ -1,15 +1,1 @@
-include "relaton-itu.rnc" { }
-include "standoc.rnc" {
-
-Clause-Section =
-    Section-Attributes,
-    attribute type { text }?,
-    section-title?,
-    (
-      ( (  BasicBlock* ) | amend ),
-       (clause-subsection | terms | definitions | floating-title )*
-    )
-
-
-}
-
+include "standoc-compile.rnc" { }

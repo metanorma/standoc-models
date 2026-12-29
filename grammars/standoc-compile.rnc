@@ -1,8 +1,303 @@
-include "biblio-standoc.rnc" { }
-include "standoc.rnc" {
+# Shared Semantic XML entry point. Flavour-specific constraints belong to
+# the document model validators. Keep the standalone presentation overlay separate.
+include "biblio-standoc.rnc" {
+  BibDataExtensionType =
+    attribute schema-version { text }?,
+    doctype, docsubtype?, (flavor, ics*)?, structuredidentifier*, DocumentImages
 
+  bdate = element date {
+    bDateAttributes,
+    ((element from { ISO8601Date }, element to { ISO8601Date }?) |
+     element on { ISO8601Date | "--" | "–" })?
+  }
 }
 
-# end overrides
+include "standoc.rnc" {
+  DocumentRepresentation = "semantic"
+}
 
+## An embedded rendering can keep a source identifier when it copies a node.
+RequiredId &= EmbeddedIdentifiers
+OptionalId &= EmbeddedIdentifiers
+EmbeddedIdentifiers =
+  attribute semx-id { text }?,
+  attribute original-id { text }?
 
+Basic-Section-Attributes &= attribute displayorder { xsd:int }?
+BlockAttributes &= attribute displayorder { xsd:int }?
+
+## Relaton also emits structured versions, plain place names and formatted notes.
+version |= element version {
+  attribute type { text }?,
+  vedition?, revision-date, draft*
+}
+bplace |= element place { text }
+biblionote |= element note {
+  attribute type { text }?,
+  attribute format { text },
+  LocalizedStringAttributes,
+  (BasicBlockNoId+ | TextElement+)
+}
+
+BibliographicDateType |= "feedback-ended" | "ieee-sasb-approved" | "abandoned" | "superseded"
+DocRelationType |= "obsoletedBy" | "supersedes" | "supersededBy"
+
+## Additional identifier forms used by the Relaton overlays.
+structuredidentifier |= element structuredidentifier {
+  attribute type { text }?,
+  element project-number {
+    attribute part { xsd:int }?,
+    attribute subpart { xsd:int }?,
+    attribute amendment { xsd:int }?,
+    attribute corrigendum { xsd:int }?,
+    attribute origyr { ISO8601Date }?,
+    text
+  },
+  element tc-document-number { xsd:int }?
+}
+
+structuredidentifier |= element structuredidentifier {
+  element docnumber { text },
+  element part { text }?,
+  (element appendix { text }? |
+   (element annexid { text }?, element appendixid { text }?, element supplementid { text }?))
+}
+
+structuredidentifier |= element structuredidentifier {
+  bureau,
+  element docnumber { text },
+  element annexid { text }?,
+  element amendment { xsd:int }?,
+  element corrigendum { xsd:int }?
+}
+
+## The extension fields are interleaved with the common bibliographic fields.
+BibDataExtensionType &=
+  ## ISO, IEC, BSI, JIS, GB and Plateau
+  element horizontal { xsd:boolean }?,
+  element stagename { attribute abbreviation { text }?, text }?,
+  element updates-document-type { DocumentType }?,
+  element fast-track { xsd:boolean }?,
+  element price-code { text }?,
+  element function { "emc" | "safety" | "environment" | "quality-assurance" }?,
+  element accessibility-color-inside { xsd:boolean }?,
+  element cen-processing { xsd:boolean }?,
+  element secretary { text }?,
+  element interest-to-committees { text }?,
+  element filesize { xsd:int }?,
+  gbtype?,
+  gbccs*,
+  gbplannumber?
+
+gbccs = element ccs {
+  element code { text },
+  element text { text }?
+}
+
+gbplannumber = element plannumber { text }
+
+gbtype =
+  element gbtype {
+    gbscope, gbprefix, gbmandate, gbtopic
+}
+
+gbscope = element gbscope { ( "national" | "sector" | "professional" | "local" | "enterprise" | "social-group" ) }
+gbmandate = element gbmandate { ( "mandatory" | "recommended" | "guidelines" ) }
+gbprefix = element gbprefix { text }
+gbtopic = element gbtopic { "basic" | "health-and-safety" | "environment-protection" | "engineering-and-construction" | "product" | "method" | "management-techniques" | "other" }
+
+## IETF
+BibDataExtensionType &=
+  area*, stream?, ipr?, processing-instructions?, consensus?, index-include?,
+  ipr-extract?, sort-refs?, sym-refs?, toc-include?, toc-depth?, show-on-front-page?
+
+area = element area { "art" | "gen" | "int" | "ops" | "rtg" | "sec" | "tsv" |
+"Applications and Real-Time" | "General" |  "Internet" | "Operations and Management" |
+"Routing" | "Security" | "Transport" }
+
+ipr = element ipr { text }
+consensus = element consensus { text }
+index-include = element indexInclude { text }
+ipr-extract = element iprExtract { text }
+sort-refs = element sortRefs { text }
+sym-refs = element symRefs { text }
+toc-include = element tocInclude { text }
+toc-depth = element tocDepth { text }
+show-on-front-page = element showOnFrontPage { text }
+
+# not relevant to relaton
+processing-instructions = element pi {
+  element artworkdelimiter { text }?,
+  element artworklines { text }?,
+  element authorship { text }?,
+  element autobreaks { text }?,
+  element background { text }?,
+  element colonspace { text }?,
+  element comments { text }?,
+  element docmapping { text }?,
+  element editing { text }?,
+  element emoticonic { text }?,
+  element footer { text }?,
+  element header { text }?,
+  element inline { text }?,
+  element iprnotified { text }?,
+  element linkmailto { text }?,
+  element linefile { text }?,
+  element notedraftinprogress { text }?,
+  element private { text }?,
+  element refparent { text }?,
+  element rfcedstyle { text }?,
+  element slides { text }?,
+  element text-list-symbols { text }?,
+  element tocappendix { text }?,
+  element tocindent { text }?,
+  element tocnarrow { text }?,
+  element tocompact { text }?,
+  element topblock { text }?,
+  element useobject { text }?,
+  element strict { text }?,
+  element compact { text }?,
+  element subcompact { text }?,
+  element tocinclude { text }?,
+  element tocdepth { text }?,
+  element symrefs { text }?,
+  element sortrefs { text }?
+}
+
+stream = element stream { "IAB" | "IETF" | "Independent" | "IRTF" | "Legacy" | "Editorial" }
+
+## ITU
+BibDataExtensionType &=
+  question*, recommendationstatus?, ipnoticereceived?, studyperiod?,
+  meeting?, meeting-place?, meeting-date?, intended-type?, ext_source?
+
+meeting = element meeting {
+   attribute acronym { text }?,
+   text
+}
+
+meeting-place = element meeting-place { text }
+
+meeting-date = element meeting-date {
+  (element from { ISO8601Date }, element to { ISO8601Date }?) |
+  element on { ISO8601Date }
+}
+
+intended-type = element intended-type { "R" | "C" | "TD" }
+
+ext_source = element source { text }
+
+ipnoticereceived = element ip-notice-received { xsd:boolean }
+
+recommendationstatus = element recommendationstatus {
+  element from { ISO8601Date },
+  element to { ISO8601Date },
+  approvalstage?
+}
+
+approvalstage = element approvalstage {
+  attribute process { "tap" | "aap" },
+  ( "determined" | "in-force" | "a" | "lc" | "ac" | "lj" | "aj" | "na" | "ar" | "ri" | "at" | "sg" | "c" | "tap" )
+}
+
+bureau = element bureau { "T" | "D" | "R" }
+
+studyperiod = element studyperiod {
+  element start { xsd:gYear }, element end { xsd:gYear }?
+}
+
+question = element question {
+  element identifier { text },
+  element name { text }?
+}
+
+## IEEE, OGC, ETSI
+BibDataExtensionType &=
+  element stage { text }?,
+  element trial-use { xsd:boolean }?,
+  element standard_status { "Inactive" | "Active" | "Superseded" }?,
+  element standard_modified { "Draft" | "Withdrawn" | "Superseded" | "Approved" | "Reserved" | "Redline" }?,
+  element pubstatus { text }?,
+  element holdstatus { "Hold" | "Publish" }?,
+  element program { text }?,
+  element marker { "Current" | "Superseded" }?,
+  element frequency { text }*,
+  element mandate { text }*,
+  element custom-collection { "HSs cited in OJ" | "HSs not yet cited in OJ" | "HSs RED cited in OJ" | "HSs EMC cited in OJ" }?
+
+## BIPM, NIST, IHO, Ribose, OASIS and CCSDS
+BibDataExtensionType &=
+  comment-period?, si-aspect?, meeting-note?, commentperiod?, security?, technology-area*
+
+comment-period = element comment-period {
+  element from { ISO8601Date },
+  element to { ISO8601Date }
+}
+
+si-aspect = element si-aspect {
+  "A_e_deltanu" | "A_e" | "cd_Kcd_h_deltanu" | "cd_Kcd" |
+  "full" | "K_k_deltanu" | "K_k" | "kg_h_c_deltanu" |
+  "kg_h" | "m_c_deltanu" | "m_c" | "mol_NA" |
+  "s_deltanu"
+}
+
+meeting-note = element meeting-note { text }
+
+commentperiod = element commentperiod {
+  element from { ISO8601Date },
+  element to { ISO8601Date }?,
+  element extended { ISO8601Date }?
+}
+
+security = element security { text }
+technology-area = element technology-area { text }
+
+## 3GPP
+BibDataExtensionType &=
+  radiotechnology?, common-ims-spec?, internal?, release?
+
+RadioTechnologyType = "2G" | "3G" | "LTE" | "5G"
+
+radiotechnology = element radiotechnology { RadioTechnologyType }
+
+common-ims-spec = element common-ims-spec { xsd:boolean }
+
+internal = element internal { xsd:boolean }
+
+release = element release {
+  element version2G { text }?,
+  element version3G { text }?,
+  element defunct { xsd:boolean }?,
+  element wpm-code-2G { text }?,
+  element wpm-code-3G { text }?,
+  element freeze-meeting { text }?,
+  element freeze-stage1-meeting { text }?,
+  element freeze-stage2-meeting { text }?,
+  element freeze-stage3-meeting { text }?,
+  element close-meeting { text }?,
+  element project-start { xsd:date }?,
+  element project-end { xsd:date  }?
+}
+
+## UN
+BibDataExtensionType &=
+    submissionlanguage*, distribution?, session?, job_number?
+
+session = element session {
+  session-number?, session-date?, item-number*, item-name*, subitem-name*, collaborator?, agenda-id?, item-footnote?
+}
+
+session-number = element number { text }
+session-date = element session-date { xsd:date }
+item-number = element item-number { text }
+collaborator = element collaborator { text }
+agenda-id = element agenda-id { text }
+item-name = element item-name { text }
+subitem-name = element subitem-name { text }
+item-footnote = element item-footnote { text }
+
+submissionlanguage = element submissionlanguage { text }
+
+distribution = element distribution { "general" | "limited" | "restricted" | "provisional" }
+
+job_number = element job_number { text }

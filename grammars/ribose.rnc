@@ -1,5 +1,1 @@
-include "relaton-ribose.rnc" { }
-include "standoc.rnc" {
-
-
-}
+include "standoc-compile.rnc" { }

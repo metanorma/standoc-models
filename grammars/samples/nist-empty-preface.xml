@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="nist">
+  <bibdata>
+    <title>Report without front matter</title>
+    <docidentifier>NIST 2</docidentifier>
+  </bibdata>
+  <preface/>
+  <sections><clause id="scope"><p id="body">Scope</p></clause></sections>
+</metanorma>

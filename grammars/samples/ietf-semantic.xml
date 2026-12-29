@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="ietf">
+  <bibdata>
+    <title>Internet draft</title>
+    <docidentifier>draft-sample</docidentifier>
+    <ext>
+      <doctype>internet-draft</doctype>
+      <flavor>ietf</flavor>
+      <area>gen</area>
+      <stream>IETF</stream>
+      <pi><tocdepth>3</tocdepth></pi>
+      <tocInclude>true</tocInclude>
+    </ext>
+  </bibdata>
+  <sections>
+    <clause id="scope" numbered="false" removeInRFC="true" toc="include">
+      <p id="intro" indent="4">Introduction</p>
+      <note id="draft-note" removeInRFC="true">
+        <name id="draft-caption">Note to the RFC Editor</name>
+        <p id="draft-text">Remove this note before publication.</p>
+      </note>
+      <ol id="steps" type="R%d" start="2" spacing="compact" group="steps" indent="4">
+        <li><p id="step">Step</p></li>
+      </ol>
+    </clause>
+  </sections>
+</metanorma>

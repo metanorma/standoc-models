@@ -21,6 +21,14 @@ generating Metanorma XML.)
 
 The grammars are generated using `make.sh`. The grammars are validated using `bundle exec ruby test.rb`.
 
+== Semantic XML entry point
+
+`standoc-compile.rnc` combines the document rules in `standoc.rnc` with
+the bibliographic patterns shared by all flavours. The former flavour
+entry points include this grammar for compatibility. A semantic document
+can carry optional `fmt-*` and `semx` elements alongside its authored content.
+Flavour-specific constraints are checked on the document model.
+
 == Presentation XML contract
 
 The grammars `standoc-presentation.rnc` and `biblio-presentation.rnc` (composed by

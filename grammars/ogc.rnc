@@ -1,8 +1,1 @@
-include "relaton-ogc.rnc" { }
-include "standoc.rnc" {
-
-}
-
-# end overrides
-
-
+include "standoc-compile.rnc" { }
