@@ -12,8 +12,15 @@ def validate_sample(schema, sample)
 end
 
 semantic = "standoc-compile.rng"
-%w[floating-title embedded iso-semantic ietf-semantic jis-semantic nist-semantic].each do |name|
+%w[floating-title embedded iso-semantic ietf-semantic jis-semantic
+   nist-semantic nist-empty-preface un-semantic].each do |name|
   validate_sample(semantic, "samples/#{name}.xml")
+end
+
+# A relative packaging destination belongs to the caller's working directory.
+Dir.mktmpdir("standoc-validation-", "..") do |dir|
+  system("sh", "grammars/copy.sh", File.basename(dir), chdir: "..", exception: true)
+  abort "Missing vendored #{semantic}" unless File.file?(File.join(dir, semantic))
 end
 
 # Validate from an isolated directory so a missing sibling cannot be
@@ -32,6 +39,13 @@ Dir.mktmpdir do |dir|
     "missing sections" => document.sub(/<sections>.*<\/sections>/m, ""),
     "standalone presentation" => document.sub('type="semantic"', 'type="presentation"'),
     "unknown rendering channel" => document.gsub("fmt-title", "fmt-unknown"),
+    "list label without item content" => document.sub(/<p id="instruction">.*?<\/p>/, ""),
+    "citation in an item label" => document.sub(
+      'source="item">1', 'source="item"><origin bibitemid="ref" citeas="ISO 1"/>'
+    ),
+    "rendered citation without a target" => document.sub(
+      'source="A"><origin bibitemid="ref"', 'source="A"><origin'
+    ),
     "invalid annex flag" => document.sub("</metanorma>", '<annex commentary="maybe"/></metanorma>')
   }
   invalid.each do |description, xml|

@@ -762,11 +762,13 @@ normative or informative references, some split references into sections organiz
       </oneOrMore>
     </define>
     <define name="LiBody">
+      <optional>
+        <ref name="EmbeddedName"/>
+      </optional>
       <oneOrMore>
         <ref name="BasicBlock"/>
       </oneOrMore>
     </define>
-    <!-- exclude figures? -->
     <define name="dd">
       <element name="dd">
         <ref name="OptionalId"/>
@@ -1584,18 +1586,40 @@ Standalone presentation documents have their own grammar and required channels.<
   </define>
   <define name="EmbeddedSemx">
     <element name="semx">
-      <attribute name="element"/>
       <attribute name="source">
         <ref name="IdRefType"/>
       </attribute>
-      <zeroOrMore>
-        <choice>
-          <ref name="TextElement"/>
-          <ref name="fn"/>
-          <ref name="BasicBlock"/>
-        </choice>
-      </zeroOrMore>
+      <choice>
+        <group>
+          <attribute name="element"/>
+          <zeroOrMore>
+            <ref name="EmbeddedContent"/>
+          </zeroOrMore>
+        </group>
+        <group>
+          <a:documentation>Rendered sources copy the citation alongside the formatted change text.</a:documentation>
+          <attribute name="element">
+            <choice>
+              <value>source</value>
+              <value>termsource</value>
+            </choice>
+          </attribute>
+          <zeroOrMore>
+            <choice>
+              <ref name="origin"/>
+              <ref name="EmbeddedContent"/>
+            </choice>
+          </zeroOrMore>
+        </group>
+      </choice>
     </element>
+  </define>
+  <define name="EmbeddedContent">
+    <choice>
+      <ref name="TextElement"/>
+      <ref name="fn"/>
+      <ref name="BasicBlock"/>
+    </choice>
   </define>
   <define name="passthrough_inline">
     <a:documentation>Inline text not to be processed semantically, and left in the markup of a target rendering language (e.g. raw HTML)</a:documentation>
@@ -2210,7 +2234,7 @@ numbers</a:documentation>
   </define>
   <define name="preface">
     <element name="preface">
-      <oneOrMore>
+      <zeroOrMore>
         <choice>
           <ref name="content"/>
           <ref name="clause"/>
@@ -2221,7 +2245,7 @@ numbers</a:documentation>
           <ref name="executivesummary"/>
           <ref name="errata-clause"/>
         </choice>
-      </oneOrMore>
+      </zeroOrMore>
     </element>
   </define>
   <define name="errata-clause">
@@ -3412,9 +3436,7 @@ links within an SVG file, so that the SVG file can hyperlink to anchors within t
     </element>
   </define>
   <define name="UlLiBody">
-    <oneOrMore>
-      <ref name="BasicBlock"/>
-    </oneOrMore>
+    <ref name="LiBody"/>
   </define>
   <define name="UlLiAttributes">
     <optional>

@@ -13,6 +13,18 @@
       <p id="concept">The <concept><refterm>scope</refterm><xref target="scope"/><fmt-concept><em>scope</em> (<xref target="scope"/>)</fmt-concept></concept> applies.</p>
       <p id="date">Published <date value="2025-01-01T00:00:00Z" format="%B %Y"><fmt-date-inline>January 2025</fmt-date-inline></date>.</p>
       <p id="math">Value <stem type="AsciiMath" block="false"><asciimath>x</asciimath><fmt-stem><em>x</em></fmt-stem></stem>.</p>
+      <ol id="steps">
+        <li id="item">
+          <fmt-name id="label"><semx element="autonum" source="item">1</semx></fmt-name>
+          <p id="instruction">Read the scope.</p>
+        </li>
+      </ol>
+      <ul id="examples">
+        <li id="bullet">
+          <fmt-name id="bullet-label"><semx element="autonum" source="bullet">•</semx></fmt-name>
+          <p id="example">Example</p>
+        </li>
+      </ul>
     </clause>
   </sections>
   <sections>
@@ -21,6 +33,10 @@
         <name id="caption">Example</name>
         <fmt-name><semx element="name" source="caption">Example</semx></fmt-name>
         <p id="art">A figure</p>
+        <source status="identical"><origin bibitemid="ref" citeas="ISO 1"/></source>
+        <fmt-source status="identical">
+          <semx element="source" source="A"><origin bibitemid="ref" citeas="ISO 1"/></semx>
+        </fmt-source>
       </figure>
     </clause>
   </sections>

@@ -1,8 +1,10 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+grammar_dir=$(dirname "$0")
+destination=${1:-"$grammar_dir/../../metanorma-standoc/lib/metanorma/validate"}
+destination=$(CDPATH= cd "$destination" && pwd)
+cd "$grammar_dir"
 
-destination=${1:-../../metanorma-standoc/lib/metanorma/validate}
 version=$(git tag --sort=committerdate | tail -1)
 
 # Keep Trang's relative includes and external MathML references together.
