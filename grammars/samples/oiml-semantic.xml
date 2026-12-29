@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="iso">
+  <bibdata><title>Load cells</title><docidentifier>OIML R 60</docidentifier></bibdata>
+  <sections><clause id="scope"><p id="intro">Scope</p></clause></sections>
+  <bibliography>
+    <references normative="false">
+      <bibitem id="ref">
+        <title>Reference</title>
+        <docidentifier>OIML D 1</docidentifier>
+        <contributor>
+          <role type="author"/>
+          <organization>
+            <name>OIML</name>
+            <subdivision type="technical-committee">
+              <name>Technical Committee 1</name>
+              <identifier>TC1</identifier>
+              <unitRef ref="https://relaton.org/units/oiml/tc1" scheme="oiml-tc-path" notation="TC1"/>
+            </subdivision>
+          </organization>
+        </contributor>
+      </bibitem>
+    </references>
+  </bibliography>
+</metanorma>

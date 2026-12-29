@@ -24,7 +24,27 @@
       </Unit></UnitSet>
     </UnitsML>
   </metanorma-extension>
-  <sections><clause id="scope"><p id="p1">Scope</p></clause></sections>
+  <sections>
+    <clause id="scope"><p id="p1">Scope</p></clause>
+    <terms id="terms">
+      <term id="rice">
+        <preferred><expression><name>rice</name></expression></preferred>
+        <definition id="definition"><verbal-definition id="verbal">
+          <p id="description">Grain</p>
+        </verbal-definition></definition>
+        <p id="anchor"><bookmark id="point" anchor="source"/> </p>
+        <source status="identical" type="authoritative"><origin bibitemid="ref" citeas="ISO 1"/></source>
+      </term>
+    </terms>
+    <clause id="limits">
+      <table id="limits-table">
+        <tbody><tr><td id="value">N/A</td></tr></tbody>
+        <tfoot><tr><td id="footer">Limits</td></tr></tfoot>
+        <key><dl id="symbols"><dt>N/A</dt><dd><p id="meaning">Not applicable</p></dd></dl></key>
+        <note id="note"><p id="note-text">Maximum values.</p></note>
+      </table>
+    </clause>
+  </sections>
   <bibliography>
     <references id="refs" normative="false">
       <bibitem id="ref">

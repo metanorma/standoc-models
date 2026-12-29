@@ -50,6 +50,34 @@
         </optional>
       </element>
     </define>
+    <define name="subdivision">
+      <a:documentation>A subdivision may identify its entry in an organisational unit register.</a:documentation>
+      <element name="subdivision">
+        <optional>
+          <attribute name="type"/>
+        </optional>
+        <optional>
+          <attribute name="subtype"/>
+        </optional>
+        <ref name="OrganizationType"/>
+        <optional>
+          <element name="unitRef">
+            <optional>
+              <attribute name="ref">
+                <data type="anyURI"/>
+              </attribute>
+            </optional>
+            <attribute name="scheme"/>
+            <attribute name="notation"/>
+            <optional>
+              <attribute name="at">
+                <ref name="ISO8601Date"/>
+              </attribute>
+            </optional>
+          </element>
+        </optional>
+      </element>
+    </define>
   </include>
   <include href="standoc.rng">
     <define name="DocumentRepresentation">
@@ -84,6 +112,42 @@
         <data type="int"/>
       </attribute>
     </optional>
+  </define>
+  <define name="StandardReducedBibliographicItem" combine="choice">
+    <a:documentation>WMO document history credits individuals without assigning a publication role.</a:documentation>
+    <optional>
+      <attribute name="schema-version"/>
+    </optional>
+    <zeroOrMore>
+      <ref name="docidentifier"/>
+    </zeroOrMore>
+    <zeroOrMore>
+      <ref name="bdate"/>
+    </zeroOrMore>
+    <oneOrMore>
+      <element name="contributor">
+        <ref name="person"/>
+      </element>
+    </oneOrMore>
+    <optional>
+      <ref name="edition"/>
+    </optional>
+    <oneOrMore>
+      <ref name="amend"/>
+    </oneOrMore>
+  </define>
+  <define name="BibDataExtensionType" combine="interleave">
+    <a:documentation>IHO and WMO identify the committee and workgroup by abbreviation.</a:documentation>
+    <zeroOrMore>
+      <element name="editorialgroup">
+        <element name="committee">
+          <ref name="abbreviation"/>
+        </element>
+        <element name="workgroup">
+          <ref name="abbreviation"/>
+        </element>
+      </element>
+    </zeroOrMore>
   </define>
   <define name="version" combine="choice">
     <a:documentation>Relaton also emits structured versions, plain place names and formatted notes.</a:documentation>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="iho">
+  <bibdata>
+    <title>Ice Information</title>
+    <docidentifier>S-411</docidentifier>
+    <relation type="updatedBy">
+      <bibitem schema-version="v1.5.6">
+        <docidentifier type="WMO">S-411</docidentifier>
+        <date type="updated"><on>2014-06-15</on></date>
+        <contributor><person><name><completename>A. Smith</completename></name></person></contributor>
+        <edition>1.1.0</edition>
+        <amend change="modify">
+          <description><p id="change">Clarifications</p></description>
+          <location><localityStack><locality type="whole"/></localityStack></location>
+        </amend>
+      </bibitem>
+    </relation>
+    <ext>
+      <doctype>specification</doctype>
+      <flavor>iho</flavor>
+      <editorialgroup>
+        <committee><abbreviation>JCOMM</abbreviation></committee>
+        <workgroup><abbreviation/></workgroup>
+      </editorialgroup>
+    </ext>
+  </bibdata>
+  <sections>
+    <clause id="overview">
+      <references normative="true" unnumbered="true">
+        <bibitem id="ref"><formattedref>IHO S-100</formattedref></bibitem>
+      </references>
+      <terms id="terms">
+        <term id="term">
+          <preferred><expression><name>attribute</name></expression></preferred>
+          <definition id="def"><verbal-definition id="verbal">
+            <ol id="list"><li>
+              <p id="meaning">Characteristic</p>
+              <termnote id="note"><p id="detail">Applies to an entity.</p></termnote>
+            </li></ol>
+          </verbal-definition></definition>
+        </term>
+      </terms>
+    </clause>
+    <clause id="metadata">
+      <sourcecode id="xml" lang="xml"><body>&lt;<span class="highlight">gmd:fileIdentifier</span>&gt;</body></sourcecode>
+    </clause>
+  </sections>
+</metanorma>

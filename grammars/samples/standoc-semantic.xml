@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="standoc">
+  <bibdata>
+    <title>Loose-leaf publication</title>
+    <docidentifier>S-4</docidentifier>
+  </bibdata>
+  <sections>
+    <clause id="section">
+      <title id="heading">Chart symbols</title>
+      <update-unit unit="B-400">
+        <identifier>S-4 Part B, Section 400</identifier>
+        <last-updated>2026-08-01</last-updated>
+        <validity><begins>2026-08-01</begins><ends>2027-07-31</ends></validity>
+        <amendment-record sequence="1">
+          <edition>2</edition>
+          <date>2026-07-01</date>
+          <approval>Approved</approval>
+          <reference>Circular 1</reference>
+          <summary language="en" script="Latn">Revised symbols</summary>
+          <summary language="fr">Symboles révisés</summary>
+          <affected-unit>B-500</affected-unit>
+        </amendment-record>
+        <amendment-record sequence="2"><date>2026-08-01</date></amendment-record>
+      </update-unit>
+      <clause id="symbols" untitled="true">
+        <ul id="list" type="nobullet"><li><p id="item">Buoys</p></li></ul>
+        <ul id="list2" type="no-bullet"><li><p id="item2">Lights</p></li></ul>
+        <ul id="list3" type="none"><li><p id="item3">Beacons</p></li></ul>
+      </clause>
+    </clause>
+  </sections>
+  <annex id="appendix" untitled="true"><p id="legend">Legend</p></annex>
+</metanorma>
