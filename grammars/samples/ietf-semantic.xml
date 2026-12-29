@@ -15,6 +15,10 @@
   <sections>
     <clause id="scope" numbered="false" removeInRFC="true" toc="include">
       <p id="intro" indent="4">Introduction</p>
+      <note id="draft-note" removeInRFC="true">
+        <name id="draft-caption">Note to the RFC Editor</name>
+        <p id="draft-text">Remove this note before publication.</p>
+      </note>
       <ol id="steps" type="R%d" start="2" spacing="compact" group="steps" indent="4">
         <li><p id="step">Step</p></li>
       </ol>

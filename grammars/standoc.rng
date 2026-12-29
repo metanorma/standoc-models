@@ -732,6 +732,9 @@ normative or informative references, some split references into sections organiz
     </define>
     <define name="NoteBody">
       <a:documentation>Content of note</a:documentation>
+      <optional>
+        <ref name="tname"/>
+      </optional>
       <oneOrMore>
         <choice>
           <ref name="paragraph-with-footnote"/>
@@ -878,6 +881,27 @@ This is done if the footnote reference is already presented in some other form, 
       <attribute name="reference">
         <a:documentation>The number of the footnote, used to identify it visually</a:documentation>
       </attribute>
+    </define>
+    <define name="stem">
+      <a:documentation>Keep the authored notation and its optional formatted counterpart together.</a:documentation>
+      <element name="stem">
+        <ref name="StemAttributes"/>
+        <optional>
+          <text/>
+        </optional>
+        <optional>
+          <ref name="mathml"/>
+        </optional>
+        <optional>
+          <ref name="asciimath"/>
+        </optional>
+        <optional>
+          <ref name="latexmath"/>
+        </optional>
+        <optional>
+          <ref name="EmbeddedStem"/>
+        </optional>
+      </element>
     </define>
     <define name="FormulaBody">
       <ref name="stem">
@@ -1532,22 +1556,31 @@ Standalone presentation documents have their own grammar and required channels.<
           <ref name="TextElement"/>
         </zeroOrMore>
       </element>
-      <element name="fmt-stem">
-        <zeroOrMore>
-          <ref name="TextElement"/>
-        </zeroOrMore>
-      </element>
-      <element name="fmt-date-inline">
-        <zeroOrMore>
-          <ref name="TextElement"/>
-        </zeroOrMore>
-      </element>
-      <element name="fmt-concept">
-        <zeroOrMore>
-          <ref name="TextElement"/>
-        </zeroOrMore>
-      </element>
+      <ref name="EmbeddedStem"/>
+      <ref name="EmbeddedDate"/>
+      <ref name="EmbeddedConcept"/>
     </choice>
+  </define>
+  <define name="EmbeddedStem">
+    <element name="fmt-stem">
+      <zeroOrMore>
+        <ref name="TextElement"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="EmbeddedDate">
+    <element name="fmt-date-inline">
+      <zeroOrMore>
+        <ref name="TextElement"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="EmbeddedConcept">
+    <element name="fmt-concept">
+      <zeroOrMore>
+        <ref name="TextElement"/>
+      </zeroOrMore>
+    </element>
   </define>
   <define name="EmbeddedSemx">
     <element name="semx">
@@ -1637,6 +1670,9 @@ is used in particular to capture mutually agreed definitions of codepoints in Un
           <a:documentation>Format to be used to render date, as a strftime formatting string</a:documentation>
         </attribute>
       </optional>
+      <optional>
+        <ref name="EmbeddedDate"/>
+      </optional>
     </element>
   </define>
   <define name="concept">
@@ -1716,6 +1752,9 @@ that could not be resolved. Only ever emitted by Metanorma itself, never authore
 its presence marks the document as not ready for publication</a:documentation>
         </ref>
       </choice>
+      <optional>
+        <ref name="EmbeddedConcept"/>
+      </optional>
     </element>
   </define>
   <define name="errormsg">
@@ -2174,6 +2213,7 @@ numbers</a:documentation>
       <oneOrMore>
         <choice>
           <ref name="content"/>
+          <ref name="clause"/>
           <ref name="abstract"/>
           <ref name="foreword"/>
           <ref name="introduction"/>

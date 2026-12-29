@@ -12,7 +12,7 @@ def validate_sample(schema, sample)
 end
 
 semantic = "standoc-compile.rng"
-%w[floating-title embedded iso-semantic ietf-semantic jis-semantic].each do |name|
+%w[floating-title embedded iso-semantic ietf-semantic jis-semantic nist-semantic].each do |name|
   validate_sample(semantic, "samples/#{name}.xml")
 end
 

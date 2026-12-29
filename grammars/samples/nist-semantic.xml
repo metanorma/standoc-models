@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="nist">
+  <bibdata>
+    <title>Prefatory clauses</title>
+    <docidentifier>NIST 1</docidentifier>
+  </bibdata>
+  <preface>
+    <clause id="revision" change="modify" locality="clause 1">
+      <p id="revision-text">The scope has changed.</p>
+    </clause>
+    <clause id="terminology">
+      <terms id="terms">
+        <term id="record">
+          <preferred><expression><name>record</name></expression></preferred>
+          <definition id="definition">
+            <verbal-definition id="verbal">
+              <p id="meaning">Information preserved as evidence.</p>
+            </verbal-definition>
+          </definition>
+        </term>
+      </terms>
+    </clause>
+  </preface>
+  <sections><clause id="scope"><p id="body">Scope</p></clause></sections>
+</metanorma>

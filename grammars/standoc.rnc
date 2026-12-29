@@ -349,6 +349,7 @@ references =
 
 ## Content of note
 NoteBody =
+    tname?,
     (paragraph-with-footnote | ul | ol | dl | formula | quote | sourcecode)+
 
 ## Group of blocks within text, which is a leaf node in the hierarchical organisation of text (does not contain any sections of its own)
@@ -421,6 +422,13 @@ FnAttributes =
     attribute hiddenref { xsd:boolean }?,
     ## The number of the footnote, used to identify it visually
     attribute reference { text }
+
+## Keep the authored notation and its optional formatted counterpart together.
+stem = element stem {
+    StemAttributes,
+    text?, mathml?, asciimath?, latexmath?,
+    EmbeddedStem?
+}
 
 FormulaBody =
     ## The content of the formula, as a mathematical expression
@@ -722,9 +730,11 @@ EmbeddedInline =
   element fmt-eref { erefAttributes, CitationType, TextElement* } |
   element fmt-origin { erefAttributes, CitationType, TextElement* } |
   element fmt-fn-label { TextElement* } |
-  element fmt-stem { TextElement* } |
-  element fmt-date-inline { TextElement* } |
-  element fmt-concept { TextElement* }
+  EmbeddedStem | EmbeddedDate | EmbeddedConcept
+
+EmbeddedStem = element fmt-stem { TextElement* }
+EmbeddedDate = element fmt-date-inline { TextElement* }
+EmbeddedConcept = element fmt-concept { TextElement* }
 
 EmbeddedSemx = element semx {
   attribute element { text },
@@ -766,7 +776,8 @@ date_inline = element date {
   ## Date to be rendered, in ISO 8601 format
   attribute value { xsd:dateTime },
   ## Format to be used to render date, as a strftime formatting string
-  attribute format { text }?
+  attribute format { text }?,
+  EmbeddedDate?
 }
 
 ## Formally defined concept used in a standardisation document, aligned to a definition.
@@ -799,7 +810,8 @@ concept = element concept {
      ## that could not be resolved. Only ever emitted by Metanorma itself, never authored;
      ## its presence marks the document as not ready for publication
      errormsg
-  )
+  ),
+  EmbeddedConcept?
 }
 
 ## Error message inserted by the Metanorma generator, replacing markup it could not process
@@ -1025,7 +1037,7 @@ UnitsML = element unitsml:* {
 annotation-container = element annotation-container { review+ }
 
 preface =
-  element preface { ( content | abstract | foreword | introduction | acknowledgements |
+  element preface { ( content | clause | abstract | foreword | introduction | acknowledgements |
                       executivesummary | errata-clause )+ }
 
 errata-clause = element clause {

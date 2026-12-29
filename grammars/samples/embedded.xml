@@ -10,6 +10,9 @@
       <fmt-title id="rendered" depth="1"><semx element="autonum" source="scope">1</semx><tab/><semx element="title" source="heading">Scope</semx></fmt-title>
       <fmt-xref-label>Clause 1</fmt-xref-label>
       <p id="intro">See <xref target="scope"/><semx element="xref" source="intro"><fmt-xref target="scope">Clause 1</fmt-xref></semx>.</p>
+      <p id="concept">The <concept><refterm>scope</refterm><xref target="scope"/><fmt-concept><em>scope</em> (<xref target="scope"/>)</fmt-concept></concept> applies.</p>
+      <p id="date">Published <date value="2025-01-01T00:00:00Z" format="%B %Y"><fmt-date-inline>January 2025</fmt-date-inline></date>.</p>
+      <p id="math">Value <stem type="AsciiMath" block="false"><asciimath>x</asciimath><fmt-stem><em>x</em></fmt-stem></stem>.</p>
     </clause>
   </sections>
   <sections>
