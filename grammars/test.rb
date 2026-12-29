@@ -11,8 +11,15 @@ def validate_sample(schema, sample)
   abort "#{schema} failed to validate #{sample}"
 end
 
+def namespaced_sample(name)
+  File.read("samples/#{name}.xml").sub(
+    "<metanorma ", '<metanorma xmlns="https://www.metanorma.org/ns/standoc" '
+  )
+end
+
 semantic = "standoc-compile.rng"
-%w[floating-title embedded iso-semantic ietf-semantic jis-semantic
+%w[floating-title embedded standoc-semantic iso-semantic iec-semantic
+   cie-semantic oiml-semantic wmo-semantic ietf-semantic jis-semantic
    nist-semantic nist-empty-preface un-semantic].each do |name|
   validate_sample(semantic, "samples/#{name}.xml")
 end
@@ -29,13 +36,21 @@ Dir.mktmpdir do |dir|
   system("sh", "copy.sh", dir, exception: true)
   schema = File.join(dir, semantic)
   sample = File.join(dir, "sample.xml")
-  document = File.read("samples/embedded.xml").sub(
-    "<metanorma ", '<metanorma xmlns="https://www.metanorma.org/ns/standoc" '
-  )
+  document = namespaced_sample("embedded")
   File.write(sample, document)
   validate_sample(schema, sample)
 
+  standoc = namespaced_sample("standoc-semantic")
   invalid = {
+    "invalid untitled flag" => standoc.sub('untitled="true"', 'untitled="maybe"'),
+    "ordered marker on an unordered list" => standoc.sub("nobullet", "roman"),
+    "update unit without a unit name" => standoc.sub(' unit="B-400"', ""),
+    "zero amendment sequence" => standoc.sub('sequence="1"', 'sequence="0"'),
+    "invalid update date" => standoc.sub("2026-08-01", "2026-02-30"),
+    "invalid image size" => namespaced_sample("cie-semantic").sub("324pt", "324pts"),
+    "text inside a bookmark" => namespaced_sample("iso-semantic").sub(
+      'anchor="source"/>', 'anchor="source">text</bookmark>'
+    ),
     "missing sections" => document.sub(/<sections>.*<\/sections>/m, ""),
     "standalone presentation" => document.sub('type="semantic"', 'type="presentation"'),
     "unknown rendering channel" => document.gsub("fmt-title", "fmt-unknown"),

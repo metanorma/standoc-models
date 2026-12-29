@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="iec">
+  <bibdata><title>Rice</title><docidentifier>IEC 1</docidentifier></bibdata>
+  <boilerplate>
+    <copyright-statement><p id="copyright">Copyright IEC</p></copyright-statement>
+    <legal-statement><p id="legal">Disclaimer</p></legal-statement>
+    <license-statement><clause id="license"><p id="terms">Terms of use</p></clause></license-statement>
+    <feedback-statement><p id="feedback">Comments</p></feedback-statement>
+  </boilerplate>
+  <sections><clause id="scope"><p id="intro">Scope</p></clause></sections>
+</metanorma>

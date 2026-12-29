@@ -10,6 +10,19 @@ include "biblio-standoc.rnc" {
     ((element from { ISO8601Date }, element to { ISO8601Date }?) |
      element on { ISO8601Date | "--" | "–" })?
   }
+
+  ## A subdivision may identify its entry in an organisational unit register.
+  subdivision = element subdivision {
+    attribute type { text }?,
+    attribute subtype { text }?,
+    OrganizationType,
+    element unitRef {
+      attribute ref { xsd:anyURI }?,
+      attribute scheme { text },
+      attribute notation { text },
+      attribute at { ISO8601Date }?
+    }?
+  }
 }
 
 include "standoc.rnc" {
@@ -25,6 +38,17 @@ EmbeddedIdentifiers =
 
 Basic-Section-Attributes &= attribute displayorder { xsd:int }?
 BlockAttributes &= attribute displayorder { xsd:int }?
+
+## WMO document history credits individuals without assigning a publication role.
+StandardReducedBibliographicItem |=
+  attribute schema-version { text }?,
+  docidentifier*, bdate*, element contributor { person }+, edition?, amend+
+
+## IHO and WMO identify the committee and workgroup by abbreviation.
+BibDataExtensionType &= element editorialgroup {
+  element committee { abbreviation },
+  element workgroup { abbreviation }
+}*
 
 ## Relaton also emits structured versions, plain place names and formatted notes.
 version |= element version {

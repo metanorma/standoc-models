@@ -53,31 +53,31 @@
             </choice>
           </attribute>
         </optional>
-        <optional>
-          <element name="location">
-            <a:documentation>The location(s) in the original document which have undergone the change described in this block</a:documentation>
+        <interleave>
+          <a:documentation>Document history may put the location after the change description.</a:documentation>
+          <optional>
+            <element name="location">
+              <zeroOrMore>
+                <choice>
+                  <ref name="locality"/>
+                  <ref name="localityStack"/>
+                </choice>
+              </zeroOrMore>
+            </element>
+          </optional>
+          <group>
             <zeroOrMore>
-              <choice>
-                <ref name="locality"/>
-                <ref name="localityStack"/>
-              </choice>
+              <ref name="autonumber"/>
             </zeroOrMore>
-          </element>
-        </optional>
-        <zeroOrMore>
-          <ref name="autonumber">
-            <a:documentation>Specification of how blocks of a given class should be autonumbered within the newcontent element.
-Precedes the content it numbers</a:documentation>
-          </ref>
-        </zeroOrMore>
-        <zeroOrMore>
-          <element name="description">
-            <a:documentation>Description(s) of the change described in this block</a:documentation>
-            <oneOrMore>
-              <ref name="BasicBlock"/>
-            </oneOrMore>
-          </element>
-        </zeroOrMore>
+            <zeroOrMore>
+              <element name="description">
+                <oneOrMore>
+                  <ref name="BasicBlock"/>
+                </oneOrMore>
+              </element>
+            </zeroOrMore>
+          </group>
+        </interleave>
         <optional>
           <element name="newcontent">
             <a:documentation>New content to be added to the document; applicable to add and modify.
@@ -464,9 +464,11 @@ reqt, attach to the definition that governs (metanorma-model-iso#160)</a:documen
         </ref>
       </optional>
       <optional>
-        <ref name="dl">
-          <a:documentation>Definitions list defining any symbols used in the table</a:documentation>
-        </ref>
+        <choice>
+          <a:documentation>Symbols may be defined in a bare definition list or a labelled key.</a:documentation>
+          <ref name="dl"/>
+          <ref name="key"/>
+        </choice>
       </optional>
       <zeroOrMore>
         <ref name="table-note">
@@ -672,6 +674,9 @@ not normally applicable to block attribution, and omitted by the generator for b
         <oneOrMore>
           <choice>
             <text/>
+            <ref name="span">
+              <a:documentation>Highlighted source text</a:documentation>
+            </ref>
             <ref name="callout">
               <a:documentation>Zero or more cross-references; these are intended to be embedded within the content string, and link to annotations</a:documentation>
             </ref>
@@ -768,6 +773,9 @@ normative or informative references, some split references into sections organiz
       <oneOrMore>
         <ref name="BasicBlock"/>
       </oneOrMore>
+      <zeroOrMore>
+        <ref name="termnote"/>
+      </zeroOrMore>
     </define>
     <define name="dd">
       <element name="dd">
@@ -971,19 +979,26 @@ and `default` for the fallback. The presence of an altsource tagged `default` is
       <ref name="MediaAccessibilityAttributes"/>
       <optional>
         <attribute name="width">
-          <a:documentation>Height of image</a:documentation>
-          <ref name="ImageSize"/>
+          <ref name="StandocImageSize"/>
         </attribute>
       </optional>
       <optional>
         <attribute name="height">
-          <a:documentation>Width of image</a:documentation>
-          <ref name="ImageSize"/>
+          <ref name="StandocImageSize"/>
         </attribute>
       </optional>
     </define>
   </include>
   <!-- end overrides -->
+  <define name="StandocImageSize">
+    <a:documentation>CIE specifies image dimensions in points.</a:documentation>
+    <choice>
+      <ref name="ImageSize"/>
+      <data type="string">
+        <param name="pattern">\d+([.]\d+)?pt</param>
+      </data>
+    </choice>
+  </define>
   <define name="SemanticTitle">
     <element name="title">
       <a:documentation>Footnotes on section headings are admitted (metanorma-model-iso#154).</a:documentation>
@@ -1156,6 +1171,16 @@ titlecase, or lowercase</a:documentation>
     </optional>
   </define>
   <define name="UlAttributes" combine="interleave">
+    <optional>
+      <attribute name="type">
+        <a:documentation>Suppress the list markers in rendering.</a:documentation>
+        <choice>
+          <value>nobullet</value>
+          <value>no-bullet</value>
+          <value>none</value>
+        </choice>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="nobullet">
         <data type="boolean"/>
@@ -1332,6 +1357,12 @@ titlecase, or lowercase</a:documentation>
     </optional>
   </define>
   <define name="Basic-Section-Attributes" combine="interleave">
+    <optional>
+      <attribute name="untitled">
+        <a:documentation>The section intentionally has no title.</a:documentation>
+        <data type="boolean"/>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="obligation">
         <ref name="ObligationType"/>
@@ -2316,16 +2347,15 @@ numbers</a:documentation>
           <a:documentation>Preset templated text provided by the standardization body, describing the copyright status of the document</a:documentation>
         </ref>
       </optional>
-      <optional>
-        <ref name="license-statement">
-          <a:documentation>Preset templated text provided by the standardization body, providing the licensing terms for the document content</a:documentation>
-        </ref>
-      </optional>
-      <optional>
-        <ref name="legal-statement">
-          <a:documentation>Preset templated text provided by the standardization body, providing the legal constraints and considerations around use of the document</a:documentation>
-        </ref>
-      </optional>
+      <interleave>
+        <a:documentation>IEC puts the legal statement before the licensing terms.</a:documentation>
+        <optional>
+          <ref name="license-statement"/>
+        </optional>
+        <optional>
+          <ref name="legal-statement"/>
+        </optional>
+      </interleave>
       <optional>
         <ref name="feedback-statement">
           <a:documentation>Preset templated text provided by the standardization body, providing information on where feedback on the document may be addressed to</a:documentation>
@@ -2465,6 +2495,11 @@ e.g. deferring to symbols defined in another standard</a:documentation>
         <a:documentation>Title of section</a:documentation>
       </ref>
     </optional>
+    <optional>
+      <ref name="update-unit">
+        <a:documentation>A loose-leaf clause can be amended independently of its publication.</a:documentation>
+      </ref>
+    </optional>
     <zeroOrMore>
       <choice>
         <a:documentation>Some flavours allow hanging paragraphs before the first subclause.</a:documentation>
@@ -2478,9 +2513,87 @@ e.g. deferring to symbols defined in another standard</a:documentation>
         <ref name="clause-subsection"/>
         <ref name="terms"/>
         <ref name="definitions"/>
+        <ref name="references"/>
         <ref name="floating-title"/>
       </choice>
     </zeroOrMore>
+  </define>
+  <define name="update-unit">
+    <element name="update-unit">
+      <attribute name="unit"/>
+      <optional>
+        <element name="identifier">
+          <text/>
+        </element>
+      </optional>
+      <optional>
+        <element name="last-updated">
+          <data type="date"/>
+        </element>
+      </optional>
+      <optional>
+        <element name="validity">
+          <optional>
+            <element name="begins">
+              <data type="date"/>
+            </element>
+          </optional>
+          <optional>
+            <element name="ends">
+              <data type="date"/>
+            </element>
+          </optional>
+        </element>
+      </optional>
+      <zeroOrMore>
+        <ref name="amendment-record"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="amendment-record">
+    <element name="amendment-record">
+      <optional>
+        <attribute name="sequence">
+          <data type="positiveInteger"/>
+        </attribute>
+      </optional>
+      <optional>
+        <element name="edition">
+          <text/>
+        </element>
+      </optional>
+      <optional>
+        <element name="date">
+          <data type="date"/>
+        </element>
+      </optional>
+      <optional>
+        <element name="approval">
+          <text/>
+        </element>
+      </optional>
+      <optional>
+        <element name="reference">
+          <text/>
+        </element>
+      </optional>
+      <zeroOrMore>
+        <element name="summary">
+          <optional>
+            <attribute name="language"/>
+          </optional>
+          <optional>
+            <attribute name="script"/>
+          </optional>
+          <text/>
+        </element>
+      </zeroOrMore>
+      <zeroOrMore>
+        <element name="affected-unit">
+          <text/>
+        </element>
+      </zeroOrMore>
+    </element>
   </define>
   <define name="Annex-Section">
     <a:documentation>Clause constituting an annex or appendix</a:documentation>
@@ -2680,6 +2793,16 @@ e.g. deferring to symbols defined in another standard</a:documentation>
           </zeroOrMore>
         </element>
       </optional>
+      <zeroOrMore>
+        <element name="p">
+          <a:documentation>ISO can anchor a term source in a separate bookmark paragraph.</a:documentation>
+          <ref name="RequiredId"/>
+          <ref name="ParagraphAttributes"/>
+          <oneOrMore>
+            <ref name="bookmark"/>
+          </oneOrMore>
+        </element>
+      </zeroOrMore>
       <zeroOrMore>
         <ref name="termnote">
           <a:documentation>Zero or more notes about the term</a:documentation>
@@ -3612,6 +3735,11 @@ e.g. `colgroup='50,33.3,16.7'`  </a:documentation>
     </optional>
   </define>
   <define name="ReferencesAttributes">
+    <optional>
+      <attribute name="unnumbered">
+        <data type="boolean"/>
+      </attribute>
+    </optional>
     <optional>
       <attribute name="obligation">
         <ref name="ObligationType"/>

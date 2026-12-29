@@ -35,13 +35,9 @@ amend = element amend {
   attribute path_end { text }?,
   attribute title { text }?,
   attribute position { "before" | "after" }?,
-  ## The location(s) in the original document which have undergone the change described in this block
-  element location { (locality | localityStack)* }?,
-  ## Specification of how blocks of a given class should be autonumbered within the newcontent element.
-  ## Precedes the content it numbers
-  autonumber*,
-  ## Description(s) of the change described in this block
-  element description { BasicBlock+ }*,
+  ## Document history may put the location after the change description.
+  (element location { (locality | localityStack)* }? &
+    (autonumber*, element description { BasicBlock+ }*)),
   ## New content to be added to the document; applicable to add and modify.
   ## Can be blocks and/or clauses
   element newcontent {
@@ -226,8 +222,8 @@ TableBody =
     tbody,
     ## Table rows constituting the table footer
     tfoot?,
-    ## Definitions list defining any symbols used in the table
-    dl?,
+    ## Symbols may be defined in a bare definition list or a labelled key.
+    (dl | key)?,
     ## Notes specific to this block
     table-note*,
     example*,
@@ -317,6 +313,8 @@ source = element source {
 sourcecodebody = element body {
 (
        text |
+       ## Highlighted source text
+       span |
        ## Zero or more cross-references; these are intended to be embedded within the content string, and link to annotations
        callout |
       ## Hyperlink of code segment to another part of the document
@@ -363,7 +361,8 @@ Basic-Section =
 
 LiBody =
     EmbeddedName?,
-    BasicBlock+
+    BasicBlock+,
+    termnote*
 
 dd =
   element dd {
@@ -467,14 +466,15 @@ ImageAttributes =
     ## If the image contains altsource, the media attributes are given on each of the altsource elements instead of the root node
     MediaAttributes?,
     MediaAccessibilityAttributes,
-    ## Height of image
-    attribute width { ImageSize }?,
-    ## Width of image
-    attribute height { ImageSize }?
+    attribute width { StandocImageSize }?,
+    attribute height { StandocImageSize }?
 
 }
 
 # end overrides
+
+## CIE specifies image dimensions in points.
+StandocImageSize = ImageSize | xsd:string { pattern = "\d+([.]\d+)?pt" }
 
 SemanticTitle =
   ## Footnotes on section headings are admitted (metanorma-model-iso#154).
@@ -553,6 +553,8 @@ erefAttributes &=
     attribute style { text }?
 
 UlAttributes &=
+    ## Suppress the list markers in rendering.
+    attribute type { "nobullet" | "no-bullet" | "none" }?,
     attribute nobullet { xsd:boolean }?,
     attribute bare { xsd:boolean }?,
     ListLayout,
@@ -630,6 +632,8 @@ XrefAttributes &=
      attribute label { text }?
 
 Basic-Section-Attributes &=
+    ## The section intentionally has no title.
+    attribute untitled { xsd:boolean }?,
     attribute obligation { ObligationType }?
 
 RequiredId &=
@@ -1080,10 +1084,8 @@ boilerplate =
   element boilerplate {
      ## Preset templated text provided by the standardization body, describing the copyright status of the document
      copyright-statement?,
-     ## Preset templated text provided by the standardization body, providing the licensing terms for the document content
-     license-statement?,
-     ## Preset templated text provided by the standardization body, providing the legal constraints and considerations around use of the document
-     legal-statement?,
+     ## IEC puts the legal statement before the licensing terms.
+     (license-statement? & legal-statement?),
      ## Preset templated text provided by the standardization body, providing information on where feedback on the document may be addressed to
      feedback-statement?
 }
@@ -1160,9 +1162,36 @@ Clause-Section =
     attribute type { text }?,
     ## Title of section
     section-title?,
+    ## A loose-leaf clause can be amended independently of its publication.
+    update-unit?,
     ## Some flavours allow hanging paragraphs before the first subclause.
     (BasicBlock | floating-title | amend)*,
-    (clause-subsection | terms | definitions | floating-title)*
+    (clause-subsection | terms | definitions | references | floating-title)*
+
+update-unit = element update-unit {
+  attribute unit { text },
+  element identifier { text }?,
+  element last-updated { xsd:date }?,
+  element validity {
+    element begins { xsd:date }?,
+    element ends { xsd:date }?
+  }?,
+  amendment-record*
+}
+
+amendment-record = element amendment-record {
+  attribute sequence { xsd:positiveInteger }?,
+  element edition { text }?,
+  element date { xsd:date }?,
+  element approval { text }?,
+  element reference { text }?,
+  element summary {
+    attribute language { text }?,
+    attribute script { text }?,
+    text
+  }*,
+  element affected-unit { text }*
+}
 
 ## Clause constituting an annex or appendix
 Annex-Section =
@@ -1239,6 +1268,8 @@ term =
     ## The definition of the term applied in the current document
     termdefinition+,
     element fmt-definition { OptionalId, (TextElement | BasicBlock)* }?,
+    ## ISO can anchor a term source in a separate bookmark paragraph.
+    element p { RequiredId, ParagraphAttributes, bookmark+ }*,
     ## Zero or more notes about the term
     termnote*,
     ## Zero or more examples of how the term is to be used
@@ -1765,6 +1796,7 @@ DisplayDirective =
     attribute display-directives { text }?
 
 ReferencesAttributes =
+    attribute unnumbered { xsd:boolean }?,
     attribute obligation { ObligationType }?,
     ## Whether this is a normative references section or informative (bibliography). Not the same as obligation:
     ## Normative References contents contain normative references, but as a clause in the document, they are informative.

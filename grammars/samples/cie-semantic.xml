@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="cie">
+  <bibdata><title>Chromaticity</title><docidentifier>CIE TN 001</docidentifier></bibdata>
+  <sections>
+    <clause id="scope">
+      <figure id="chart">
+        <image id="plot" src="plot.png" mimetype="image/png" width="324pt" height="auto"/>
+      </figure>
+    </clause>
+  </sections>
+</metanorma>
