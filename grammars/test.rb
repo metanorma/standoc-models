@@ -18,6 +18,10 @@ def namespaced_sample(name)
 end
 
 semantic = "standoc-compile.rng"
+%w[standoc-compile.rng ogc.rng isostandard-compile.rng].each do |schema|
+  validate_sample(schema, "samples/bibliographic-lists.xml")
+end
+
 %w[floating-title embedded standoc-semantic iso-semantic iec-semantic
    cie-semantic oiml-semantic wmo-semantic ietf-semantic jis-semantic
    nist-semantic nist-empty-preface un-semantic].each do |name|

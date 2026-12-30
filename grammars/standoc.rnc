@@ -364,12 +364,11 @@ LiBody =
     BasicBlock+,
     termnote*
 
-## Bibliographic lists keep IDs optional through nested items and definitions.
 LiNoIdBody =
     reg-attribute*,
-    BasicBlockNoId*
+    BibliographicListBlock*
 
-dd-no-id = element dd { BasicBlockNoId* }
+dd-no-id = element dd { OptionalId, BibliographicListBlock* }
 
 dd =
   element dd {
@@ -682,6 +681,9 @@ ParagraphFnBody &=
         ## Bibliographic source for the information in the paragraph
         ## parargaph sources are currently only rendered in metanorma-plateau
         BlockSource
+
+## Bibliographic items can mix full Standoc blocks with ID-free metadata blocks.
+BibliographicListBlock = BasicBlock | BasicBlockNoId
 
 BasicBlock |= columnbreak
 

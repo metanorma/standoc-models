@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metanorma version="1" schema-version="1" type="semantic" flavor="ogc">
+  <bibdata>
+    <title>Chart symbols</title>
+    <docidentifier>OGC 00-027</docidentifier>
+    <abstract>
+      <ul id="symbols">
+        <li id="markers">
+          <p>Markers</p>
+          <dl id="types">
+            <dt>Buoy</dt>
+            <dd id="buoy"><p id="buoy-text">Floating marker</p></dd>
+            <dt>Beacon</dt>
+            <dd semx-id="beacon"><p id="beacon-text">Fixed marker</p></dd>
+          </dl>
+          <ul id="lights">
+            <name id="lights-name">Lights</name>
+            <li><p id="light">Flashing</p></li>
+          </ul>
+          <dl id="colors">
+            <name id="colors-name">Colors</name>
+            <dt>Red</dt>
+            <dd><p id="red">Port</p></dd>
+          </dl>
+          <dl id="shapes" class="symbols">
+            <dt>Shape</dt>
+            <dd><p id="shape">Cone</p></dd>
+          </dl>
+          <note id="marker-note">
+            <ul id="examples"><li><p id="example">Spar</p></li></ul>
+          </note>
+          <ul id="marks">
+            <li id="numbered"><fmt-name id="label">1</fmt-name><p id="mark">Cardinal</p></li>
+            <li id="annotated">
+              <p id="lateral">Lateral</p>
+              <termnote id="meaning"><p id="meaning-text">Marks a channel.</p></termnote>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <dl id="definitions">
+        <dt>Navigation aid</dt>
+        <dd>
+          <p>Examples</p>
+          <dl id="aids">
+            <dt>Light</dt>
+            <dd id="aid"><p id="aid-text">A visual signal</p></dd>
+            <dt>Horn</dt>
+            <dd semx-id="horn"><p id="horn-text">An audible signal</p></dd>
+          </dl>
+          <note id="aid-note">
+            <ul id="signals"><li><p id="signal">Fog signal</p></li></ul>
+          </note>
+        </dd>
+      </dl>
+    </abstract>
+  </bibdata>
+  <sections>
+    <clause id="scope"><p id="scope-text">Chart symbols</p></clause>
+  </sections>
+</metanorma>
