@@ -777,6 +777,22 @@ normative or informative references, some split references into sections organiz
         <ref name="termnote"/>
       </zeroOrMore>
     </define>
+    <define name="LiNoIdBody">
+      <zeroOrMore>
+        <ref name="reg-attribute"/>
+      </zeroOrMore>
+      <zeroOrMore>
+        <ref name="BibliographicListBlock"/>
+      </zeroOrMore>
+    </define>
+    <define name="dd-no-id">
+      <element name="dd">
+        <ref name="OptionalId"/>
+        <zeroOrMore>
+          <ref name="BibliographicListBlock"/>
+        </zeroOrMore>
+      </element>
+    </define>
     <define name="dd">
       <element name="dd">
         <ref name="OptionalId"/>
@@ -1440,6 +1456,13 @@ titlecase, or lowercase</a:documentation>
       <a:documentation>Bibliographic source for the information in the paragraph
 parargaph sources are currently only rendered in metanorma-plateau</a:documentation>
     </ref>
+  </define>
+  <define name="BibliographicListBlock">
+    <a:documentation>Bibliographic items can mix full Standoc blocks with ID-free metadata blocks.</a:documentation>
+    <choice>
+      <ref name="BasicBlock"/>
+      <ref name="BasicBlockNoId"/>
+    </choice>
   </define>
   <define name="BasicBlock" combine="choice">
     <ref name="columnbreak"/>

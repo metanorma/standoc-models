@@ -18,6 +18,10 @@ def namespaced_sample(name)
 end
 
 semantic = "standoc-compile.rng"
+%w[standoc-compile.rng ogc.rng isostandard-compile.rng].each do |schema|
+  validate_sample(schema, "samples/bibliographic-lists.xml")
+end
+
 %w[floating-title embedded standoc-semantic iso-semantic iec-semantic
    cie-semantic oiml-semantic wmo-semantic ietf-semantic jis-semantic
    nist-semantic nist-empty-preface un-semantic].each do |name|
@@ -44,6 +48,7 @@ Dir.mktmpdir do |dir|
   invalid = {
     "invalid untitled flag" => standoc.sub('untitled="true"', 'untitled="maybe"'),
     "ordered marker on an unordered list" => standoc.sub("nobullet", "roman"),
+    "missing paragraph ID in a body list" => standoc.sub(' id="item"', ""),
     "update unit without a unit name" => standoc.sub(' unit="B-400"', ""),
     "zero amendment sequence" => standoc.sub('sequence="1"', 'sequence="0"'),
     "invalid update date" => standoc.sub("2026-08-01", "2026-02-30"),
