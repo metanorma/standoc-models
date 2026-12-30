@@ -44,6 +44,7 @@ Dir.mktmpdir do |dir|
   invalid = {
     "invalid untitled flag" => standoc.sub('untitled="true"', 'untitled="maybe"'),
     "ordered marker on an unordered list" => standoc.sub("nobullet", "roman"),
+    "missing paragraph ID in a body list" => standoc.sub(' id="item"', ""),
     "update unit without a unit name" => standoc.sub(' unit="B-400"', ""),
     "zero amendment sequence" => standoc.sub('sequence="1"', 'sequence="0"'),
     "invalid update date" => standoc.sub("2026-08-01", "2026-02-30"),

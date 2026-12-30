@@ -364,6 +364,13 @@ LiBody =
     BasicBlock+,
     termnote*
 
+## Bibliographic lists keep IDs optional through nested items and definitions.
+LiNoIdBody =
+    reg-attribute*,
+    BasicBlockNoId*
+
+dd-no-id = element dd { BasicBlockNoId* }
+
 dd =
   element dd {
     OptionalId,

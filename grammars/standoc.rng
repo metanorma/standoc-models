@@ -777,6 +777,22 @@ normative or informative references, some split references into sections organiz
         <ref name="termnote"/>
       </zeroOrMore>
     </define>
+    <define name="LiNoIdBody">
+      <a:documentation>Bibliographic lists keep IDs optional through nested items and definitions.</a:documentation>
+      <zeroOrMore>
+        <ref name="reg-attribute"/>
+      </zeroOrMore>
+      <zeroOrMore>
+        <ref name="BasicBlockNoId"/>
+      </zeroOrMore>
+    </define>
+    <define name="dd-no-id">
+      <element name="dd">
+        <zeroOrMore>
+          <ref name="BasicBlockNoId"/>
+        </zeroOrMore>
+      </element>
+    </define>
     <define name="dd">
       <element name="dd">
         <ref name="OptionalId"/>

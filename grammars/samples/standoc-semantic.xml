@@ -3,6 +3,20 @@
   <bibdata>
     <title>Loose-leaf publication</title>
     <docidentifier>S-4</docidentifier>
+    <abstract>
+      <ul>
+        <li>
+          <p>Chart symbols</p>
+          <ol type="arabic">
+            <li><p>Buoys</p></li>
+          </ol>
+        </li>
+      </ul>
+      <dl>
+        <dt>Lights</dt>
+        <dd><p>Navigation aids</p></dd>
+      </dl>
+    </abstract>
   </bibdata>
   <sections>
     <clause id="section">
